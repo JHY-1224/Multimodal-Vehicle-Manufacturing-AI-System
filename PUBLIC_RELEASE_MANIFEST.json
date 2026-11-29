@@ -39,8 +39,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 5739,
-      "sha256": "3d0addfede69a0ccd2ee7e987ef54468270fafcce9416ff81c40e01519e8c443"
+      "bytes": 6716,
+      "sha256": "31fff92c1eeac1e98329c572ca673e0eeb8fcb9f902778475fc500dafe0e29c5"
     },
     {
       "path": "TRAINING_ARCHITECTURE.md",
@@ -221,6 +221,11 @@
       "path": "assistant_app/configs/models.example.json",
       "bytes": 435,
       "sha256": "acf65e5742c17af970346986be5b2627ed7b8bb81d44421c991a3d7ba976b80b"
+    },
+    {
+      "path": "assistant_app/configs/nev-27b-32b.example.env",
+      "bytes": 1284,
+      "sha256": "8973d722dd9e272491682a0cd57f5994d29561268f76f35aef78f162c517b21d"
     },
     {
       "path": "assistant_app/configs/nev-model-profiles/kimi-k3-1-pro.json",
@@ -3643,8 +3648,8 @@
       "sha256": "432092f6317b2ebe15fc2f361b19631c5487f53f2f5c2845c53322e715e70b95"
     }
   ],
-  "public_source_files": 728,
-  "source_bytes": 272431753,
+  "public_source_files": 729,
+  "source_bytes": 272434014,
   "automotive_knowledge": {
     "private_cards_in_public_repo": 0,
     "public_catalog": "data/automotive/source-links.json",

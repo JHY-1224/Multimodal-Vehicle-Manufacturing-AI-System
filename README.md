@@ -11,8 +11,20 @@
 整车大模型配置选用 Qwen3.8-27B 和 Qwen3-VL-32B-Instruct。下载器按文件锁定官方版本并校验 SHA-256。GPU 加载时使用 bitsandbytes NF4，保留磁盘上的官方权重。两套模型可在单卡上分时验证。[27B 官方模型](https://modelscope.cn/models/Qwen/Qwen3.8-27B) · [32B 官方模型](https://huggingface.co/Qwen/Qwen3-VL-32B-Instruct)
 
 ```bash
-python day1/0-download-model/1-download.py --model Qwen3.8-27B Qwen3-VL-32B-Instruct --model-root /path/to/models
+python day1/0-download-model/1-download.py --model Qwen3.8-27B Qwen3-VL-32B-Instruct --model-root /srv/nev/models/base
 ```
+
+在已准备好的 NVIDIA 量化环境中运行以下命令。每次只加载一个模型。工具用算术题验证 27B，用本地生成的纯色图片验证 32B 的视觉输入，并为通过验证的基座保存 NF4 权重和结果记录。
+
+```bash
+mkdir -p /srv/nev/checks
+for model in Qwen3.8-27B Qwen3-VL-32B-Instruct; do
+  python scripts/check_nev_4bit.py "/srv/nev/models/base/$model" \
+    --save-dir "/srv/nev/models/nf4/$model" --report "/srv/nev/checks/$model.json" || break
+done
+```
+
+新环境使用本地模型时，从大模型配置示例复制一份私有配置，填写实际模型路径。项目的文字和视觉服务分别使用回环端口 5101、5102，网页使用 5302。模型服务与网页各自在对应的 Python 环境中启动。[27B 与 32B 配置示例](assistant_app/configs/nev-27b-32b.example.env) · [模型服务启动入口](assistant_app/scripts/launch_model.py) · [网页启动入口](assistant_app/scripts/run_assistant.py)
 
 ## 后续产品方向
 
