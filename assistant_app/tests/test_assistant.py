@@ -399,6 +399,18 @@ def test_feishu_image_resource_shared_core_and_reply_ledger(setup):
     assert len([p for p in sent if p.endswith('/reply')])==1
 
 
+def test_status_displays_configured_local_bases(tmp_path):
+    settings = Settings(data_dir=tmp_path/'state', public_origin='http://testserver',
+                        text_model_path=tmp_path/'Qwen3.8-27B',
+                        vision_model_path=tmp_path/'Qwen3-VL-32B-Instruct')
+    with TestClient(create_app(settings, FakeModels())) as client:
+        response = client.get('/api/assistant/status')
+        assert response.status_code == 200
+        state = response.json()
+    assert state['text']['base'] == 'Qwen3.8-27B'
+    assert state['vision']['base'] == 'Qwen3-VL-32B-Instruct'
+
+
 def test_cloud_profile_is_explicit_and_never_claims_local_finetuning(tmp_path):
     s=Settings(data_dir=tmp_path/'cloud',public_origin='http://testserver',text_mode='approved_cloud',vision_mode='approved_cloud',
         text_model_base_url='https://dashscope.aliyuncs.com/compatible-mode/v1',

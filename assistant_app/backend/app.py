@@ -219,12 +219,12 @@ def create_app(settings=None, models=None, model_client_factory=None, *, fronten
         text, vision = await asyncio.gather(app.state.models.available('text'), app.state.models.available('vision'))
         artifact = text_artifact_state(s)
         usable = artifact in ('base_preview', 'finetuned_lora', 'finetuned_merged', 'approved_cloud')
-        result = {'text': {'base': s.text_served_model if artifact == 'approved_cloud' else 'Qwen3.5-9B',
+        result = {'text': {'base': s.text_served_model if artifact == 'approved_cloud' else s.text_model_path.name,
                           'provider': '阿里云百炼' if artifact == 'approved_cloud' else '本地Qwen',
                           'served_model': s.text_served_model,
                           'endpoint_available': text, 'available': text and usable, 'state': artifact,
                           'runtime_adapter_verified': False},
-                  'vision': {'base': s.vision_served_model if s.vision_mode == 'approved_cloud' else 'Qwen3-VL-8B-Instruct',
+                  'vision': {'base': s.vision_served_model if s.vision_mode == 'approved_cloud' else s.vision_model_path.name,
                              'provider': '阿里云百炼' if s.vision_mode == 'approved_cloud' else '本地Qwen',
                              'served_model': s.vision_served_model, 'available': vision, 'state': s.vision_mode},
                   'feishu': {'enabled': s.feishu_enabled, 'transport': s.feishu_transport,

@@ -74,8 +74,8 @@
     },
     {
       "path": "assistant_app/backend/app.py",
-      "bytes": 21652,
-      "sha256": "f58d14be653a9e45d67885d86a803901b8ec4bc56a75f248295633057ddce1cf"
+      "bytes": 21664,
+      "sha256": "3ca6b18b31119d019591712cb294639deaef7a5e78bed99e93231f19648f528f"
     },
     {
       "path": "assistant_app/backend/channels/__init__.py",
@@ -224,8 +224,8 @@
     },
     {
       "path": "assistant_app/configs/nev-27b-32b.example.env",
-      "bytes": 1284,
-      "sha256": "8973d722dd9e272491682a0cd57f5994d29561268f76f35aef78f162c517b21d"
+      "bytes": 1324,
+      "sha256": "b186c1df5afc405004ec627e21fd31a4a944a6365279f98917b322e5a2128ae5"
     },
     {
       "path": "assistant_app/configs/nev-model-profiles/kimi-k3-1-pro.json",
@@ -469,8 +469,8 @@
     },
     {
       "path": "assistant_app/tests/test_assistant.py",
-      "bytes": 22424,
-      "sha256": "fd239be3f8c1c8c531e16a853796a364dcc7ea946b60a4f873a9437d9b1e31e5"
+      "bytes": 23020,
+      "sha256": "fe9cca51a122b3978bf454b4f5c12cbb7e1a4a5259929db6c9306166f47e07c8"
     },
     {
       "path": "assistant_app/tests/test_capacity.py",
@@ -1854,8 +1854,8 @@
     },
     {
       "path": "docs/NEV_27B_SINGLE_GPU_DATA_PREP.md",
-      "bytes": 5272,
-      "sha256": "44df393684f577060e00e7d170d4b79566e9b622eec777de18167961c2c98c31"
+      "bytes": 7283,
+      "sha256": "f31d268983de07675497b9b8943e49fa2384f120f5b040d26ac94001592ff1f2"
     },
     {
       "path": "docs/NEV_LORA_POC_RUNBOOK.md",
@@ -3239,8 +3239,8 @@
     },
     {
       "path": "scripts/check_nev_4bit.py",
-      "bytes": 4695,
-      "sha256": "2c9e315f284a1443f13a352095779362878880b83979eea4bf5c8080c596e983"
+      "bytes": 5577,
+      "sha256": "a033e9d694d95edf6843fc3e5dfd57244a8d77dd51adb60b899db479163461e4"
     },
     {
       "path": "scripts/customer_package.py",
@@ -3649,7 +3649,7 @@
     }
   ],
   "public_source_files": 729,
-  "source_bytes": 272434014,
+  "source_bytes": 272437555,
   "automotive_knowledge": {
     "private_cards_in_public_repo": 0,
     "public_catalog": "data/automotive/source-links.json",

@@ -4,6 +4,7 @@ import gc
 import json
 import os
 from pathlib import Path
+import shutil
 import tempfile
 
 
@@ -34,7 +35,8 @@ def main():
         raise RuntimeError("A BF16-capable CUDA GPU is required")
     quantization = BitsAndBytesConfig(
         load_in_4bit=True, bnb_4bit_quant_type="nf4", bnb_4bit_use_double_quant=True,
-        bnb_4bit_compute_dtype=torch.bfloat16, llm_int8_skip_modules=["lm_head", "visual"],
+        # Transformers uses model.visual and vLLM serves the same tower as visual.
+        bnb_4bit_compute_dtype=torch.bfloat16, llm_int8_skip_modules=["lm_head", "model.visual", "visual"],
     )
     model = AutoModelForImageTextToText.from_pretrained(
         base, dtype=torch.bfloat16, device_map={"": 0}, quantization_config=quantization,
@@ -43,6 +45,8 @@ def main():
     layers = [m for m in model.modules() if isinstance(m, bnb.nn.Linear4bit)]
     if not layers or any(m.weight.quant_state.quant_type != "nf4" for m in layers):
         raise RuntimeError("Model does not contain the expected NF4 layers")
+    if any(isinstance(m, bnb.nn.Linear4bit) for m in model.model.visual.modules()):
+        raise RuntimeError("The vision encoder must retain its original precision for serving")
     proc = AutoProcessor.from_pretrained(base, local_files_only=True, trust_remote_code=False)
     visual = name == "Qwen3-VL-32B-Instruct"
     if visual:
@@ -72,6 +76,14 @@ def main():
             checkpoint = Path(temp) / "checkpoint"
             model.save_pretrained(checkpoint, max_shard_size="4GB")
             proc.save_pretrained(checkpoint)
+            # Quantization changes weights only. Keep the official tokenizer and processor
+            # files so the Transformers 4 serving runtime sees the formats it expects.
+            for filename in ("preprocessor_config.json", "video_preprocessor_config.json",
+                             "tokenizer_config.json", "tokenizer.json", "vocab.json", "merges.txt",
+                             "chat_template.json", "chat_template.jinja"):
+                source = base / filename
+                if source.is_file():
+                    shutil.copyfile(source, checkpoint / filename)
             saved_config = json.loads((checkpoint / "config.json").read_text())["quantization_config"]
             if not saved_config["load_in_4bit"] or saved_config["bnb_4bit_quant_type"] != "nf4":
                 raise RuntimeError("Saved checkpoint lacks the verified NF4 configuration")
