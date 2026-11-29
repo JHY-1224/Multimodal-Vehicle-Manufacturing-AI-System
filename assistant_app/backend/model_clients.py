@@ -113,7 +113,9 @@ class ModelClients:
         if cloud:
             payload['enable_thinking'] = False
         else:
-            payload['chat_template_kwargs'] = {'enable_thinking': False}
+            payload['chat_template_kwargs'] = {
+                'enable_thinking': kind == 'text' and self.settings.local_text_thinking,
+            }
         if json_mode:
             payload['response_format'] = {'type': 'json_object'}
         headers = {'Authorization': 'Bearer ' + key.get_secret_value()} if key.get_secret_value() else {}

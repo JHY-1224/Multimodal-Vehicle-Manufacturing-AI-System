@@ -134,8 +134,8 @@
     },
     {
       "path": "assistant_app/backend/model_clients.py",
-      "bytes": 12257,
-      "sha256": "e66b722d0bc890de885b3872066d9a9a7d8f92495e7c2eac77707aa7a00b4ac7"
+      "bytes": 12335,
+      "sha256": "0af55b0ac608e10f65efe7d3d08a05a95ef0b6d089e3148bdc678df2f980e6a3"
     },
     {
       "path": "assistant_app/backend/model_inventory.py",
@@ -184,8 +184,8 @@
     },
     {
       "path": "assistant_app/backend/settings.py",
-      "bytes": 10118,
-      "sha256": "51eda3cdbb9b175bea0e77214284e1f5aee58ea0bda85d16a37d3a3b0089ce70"
+      "bytes": 10156,
+      "sha256": "0a71af88e4b45c0fd057ffdf32626e6d63e43ab7ff0f2e301823c8b9c34fa4f4"
     },
     {
       "path": "assistant_app/backend/visual_units.py",
@@ -414,8 +414,8 @@
     },
     {
       "path": "assistant_app/scripts/launch_model.py",
-      "bytes": 7640,
-      "sha256": "1c21ed8b961bcc9ddc0f73fa264feab2f26a932d52ed2bd1ecfa4257eb284d33"
+      "bytes": 7738,
+      "sha256": "5b951684f1a4c236026eeab4dc57a3544a8c2123a822fb29bf92a098f27231f4"
     },
     {
       "path": "assistant_app/scripts/launch_qwen_light.py",
@@ -529,8 +529,8 @@
     },
     {
       "path": "assistant_app/tests/test_model_streaming.py",
-      "bytes": 5445,
-      "sha256": "04e24a18277c41973c9e242d128692f0dc4fd7bf02083688713f309e798f1cf1"
+      "bytes": 6502,
+      "sha256": "4871364e61ecb2f65ade3cbfbd66e4b230c5f310113fff7f938f18ef84709a53"
     },
     {
       "path": "assistant_app/tests/test_nev_connection.py",
@@ -1563,6 +1563,16 @@
       "sha256": "9e879fdfc1e4314cc68dc86194fa10d5386b6036e00864392f6c1c2d9f20b51d"
     },
     {
+      "path": "day1/multimodal/score_coating_triage.py",
+      "bytes": 3433,
+      "sha256": "ce621f840e1e9cfb6129d2155c863c56b3e818499f7cf05bbf37d37bd3a839f3"
+    },
+    {
+      "path": "day1/multimodal/train_nev_vl32.py",
+      "bytes": 9846,
+      "sha256": "d6fd8bf48a81f41da2a3d4742d307aa4120097cd7eeb63fdd3443cf09d9c45d8"
+    },
+    {
       "path": "day1/multimodal/train_vl.py",
       "bytes": 6315,
       "sha256": "08dc5d230586063dd94770636d8d67827876843e36507dadba236fea9f4abbab"
@@ -1606,6 +1616,11 @@
       "path": "day1/tests/test_captured_policy_versions.py",
       "bytes": 1184,
       "sha256": "d8ebf3b851cbc7395ce024ca24d8c9e9a9aaa66d215bb17d5b6bc292131cc23d"
+    },
+    {
+      "path": "day1/tests/test_coating_triage_scoring.py",
+      "bytes": 1506,
+      "sha256": "4976975fa76a7f185c477d01157d2f68f5b5598a2e09ca3d9efd1476b543eaab"
     },
     {
       "path": "day1/tests/test_http_text_evaluation.py",
@@ -1853,9 +1868,14 @@
       "sha256": "ad26dd64c5bfa08bd292380dc7fd5f874546323a0db230d9e8d938ad4cfeb713"
     },
     {
+      "path": "docs/NEV_27B_32B_FINETUNING_LOG.md",
+      "bytes": 11895,
+      "sha256": "f3f9af300533d711aef470dfd08e498378d8ebea7101a040befd4c33dbc919fe"
+    },
+    {
       "path": "docs/NEV_27B_SINGLE_GPU_DATA_PREP.md",
-      "bytes": 8606,
-      "sha256": "e5ecbae18df4706cdef6a68f46c476fa4676788dab897e76f37f515ffe034356"
+      "bytes": 8859,
+      "sha256": "0151104d8ea357f9857fb1378dcea7065bd8227426bb1b579bd105d625b94598"
     },
     {
       "path": "docs/NEV_LORA_POC_RUNBOOK.md",
@@ -3648,8 +3668,8 @@
       "sha256": "432092f6317b2ebe15fc2f361b19631c5487f53f2f5c2845c53322e715e70b95"
     }
   ],
-  "public_source_files": 729,
-  "source_bytes": 272440739,
+  "public_source_files": 733,
+  "source_bytes": 272468943,
   "automotive_knowledge": {
     "private_cards_in_public_repo": 0,
     "public_catalog": "data/automotive/source-links.json",

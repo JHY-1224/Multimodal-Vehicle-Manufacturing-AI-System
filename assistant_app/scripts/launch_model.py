@@ -112,6 +112,8 @@ def main():
             raise SystemExit('Unsupported explicit quantization')
         extra += ['--quantization', quantization]
     extra += runtime_options(kind, quantization, os.environ)
+    if kind == 'text' and s.local_text_thinking:
+        extra += ['--reasoning-parser', 'qwen3']
     inventory(path, 'qwen3_5' if kind == 'text' else 'qwen3_vl')
     with socket.socket() as check:
         check.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)

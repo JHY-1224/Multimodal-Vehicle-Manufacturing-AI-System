@@ -107,6 +107,32 @@ def test_chat_text_does_not_enable_vision_streaming():
     asyncio.run(run())
 
 
+@pytest.mark.parametrize('mode,kind,thinking', [
+    (True, 'text', True),
+    (True, 'vision', False),
+    (False, 'text', False),
+])
+def test_local_thinking_is_text_only_and_returns_the_final_answer(mode, kind, thinking):
+    async def run():
+        settings = Settings(local_text_thinking=mode, text_served_model='example', vision_served_model='example')
+        client = ModelClients(settings)
+        await client.http.aclose()
+
+        def answer(request):
+            payload = json.loads(request.content)
+            assert payload['chat_template_kwargs']['enable_thinking'] is thinking
+            return httpx.Response(200, json={'model':'example','choices':[{
+                'message':{'reasoning':'hidden','content':'final'},'finish_reason':'stop'}]})
+
+        client.http = httpx.AsyncClient(transport=httpx.MockTransport(answer))
+        try:
+            final, _ = await client.call(kind, [{'role':'user','content':'question'}])
+            assert final == 'final'
+        finally:
+            await client.close()
+    asyncio.run(run())
+
+
 def test_stream_heartbeats_cannot_exceed_overall_deadline():
     class Heartbeats(httpx.AsyncByteStream):
         async def __aiter__(self):
