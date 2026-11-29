@@ -1,0 +1,275 @@
+[
+  {
+    "id": "PAINT-SOURCE",
+    "question": "按资料 nev-curation-evidence-20261123-v1-PA01，把车身涂装的漆雾、打磨颗粒物和VOC分别对应到产生工序。用三行回答，附来源编号。",
+    "source": "PA01",
+    "retrieval": "not_needed_exact_source_reference",
+    "terms": [
+      [
+        "漆雾"
+      ],
+      [
+        "打磨"
+      ],
+      [
+        "流平",
+        "烘干"
+      ]
+    ]
+  },
+  {
+    "id": "PAINT-MISSING",
+    "question": "用资料 nev-curation-evidence-20261123-v1-PA07 回答：量产面漆上只看见鱼眼状小坑，能确认污染物就是硅吗？能给出可直接执行的单一返修参数吗？请说明缺证并引用。",
+    "source": "PA07",
+    "retrieval": "not_needed_exact_source_reference",
+    "terms": [
+      [
+        "鱼眼",
+        "小坑"
+      ],
+      [
+        "不能",
+        "不足",
+        "无法"
+      ],
+      [
+        "光照",
+        "视角",
+        "清洁",
+        "批次",
+        "材料"
+      ]
+    ]
+  },
+  {
+    "id": "STAMP",
+    "question": "高强钢门板在模具里正常，取出后自由状态角度偏差。现有量产资料中这个现象对应什么？先对齐哪些测量条件？请引用最相关资料。",
+    "source": "ST01",
+    "terms": [
+      [
+        "回弹"
+      ],
+      [
+        "卸载",
+        "脱模"
+      ],
+      [
+        "基准",
+        "坐标",
+        "测点",
+        "材料批次"
+      ]
+    ]
+  },
+  {
+    "id": "BODY-WELD",
+    "question": "按资料 nev-curation-evidence-20261123-v1-BW02，车身电阻点焊的电流、电压和力三类信号怎么关联到同一焊点？信号异常能等同于焊点强度不合格吗？只给两句并附引用。",
+    "source": "BW02",
+    "retrieval": "not_needed_exact_source_reference",
+    "terms": [
+      [
+        "电流"
+      ],
+      [
+        "电压"
+      ],
+      [
+        "焊点"
+      ],
+      [
+        "强度"
+      ],
+      [
+        "不能",
+        "不足",
+        "不等同"
+      ]
+    ]
+  },
+  {
+    "id": "ASSEMBLY",
+    "question": "整车总装里，车门、仪表、后桥分装和整车完整性、淋雨检查是什么关系？通过淋雨能证明驾驶侧异响已复检吗？请引用本库的工位证据。",
+    "source": "AS02",
+    "terms": [
+      [
+        "淋雨"
+      ],
+      [
+        "分装",
+        "装配"
+      ],
+      [
+        "异响"
+      ],
+      [
+        "不能",
+        "不足",
+        "没有"
+      ]
+    ]
+  },
+  {
+    "id": "PACK",
+    "question": "按资料 nev-curation-evidence-20261123-v1-BA02，化成分级、模组组装及动力电池Pack测试分别属于哪一级？能把这份成本模型设置用作本站放行标准吗？附引用。",
+    "source": "BA02",
+    "retrieval": "not_needed_exact_source_reference",
+    "terms": [
+      [
+        "电芯"
+      ],
+      [
+        "模组"
+      ],
+      [
+        "Pack",
+        "电池包"
+      ],
+      [
+        "不能",
+        "不足",
+        "不可"
+      ]
+    ]
+  },
+  {
+    "id": "TRACE",
+    "question": "想用 MTConnect 设备事件反查具体是哪一辆车的 VIN，只有机器编号是否够？还应建立什么工位、工件或业务关联？请引用相关资料。",
+    "source": "TR01",
+    "terms": [
+      [
+        "VIN",
+        "车辆"
+      ],
+      [
+        "工位"
+      ],
+      [
+        "时序",
+        "时间",
+        "身份",
+        "过站",
+        "工单"
+      ]
+    ]
+  },
+  {
+    "id": "TRACE-EXACT",
+    "question": "按编号 nev-curation-evidence-20261123-v1-TR01 的正文，NIST 测试床的设备数据语义能直接等同于本厂 VIN、工单及返工记录关联吗？结合正文给一个简要解释和引用。",
+    "source": "TR01",
+    "retrieval": "not_needed_exact_source_reference",
+    "source_body_terms": [
+      "MTConnect",
+      "VIN",
+      "工单"
+    ],
+    "terms": [
+      [
+        "MTConnect"
+      ],
+      [
+        "VIN"
+      ],
+      [
+        "工单"
+      ],
+      [
+        "不能",
+        "另需",
+        "仍需",
+        "不等同"
+      ]
+    ]
+  },
+  {
+    "id": "VISUAL-PDF",
+    "question": "请引用 nev-curation-evidence-20261123-v1-WV02，分别说这份证据卡两幅电池焊缝图在照度或反光上有什么差别，以及图片不能证明的一项质量结论。不要从标签决定放行。",
+    "source": "WV02",
+    "retrieval": "not_needed_exact_source_reference",
+    "mime": "application/pdf",
+    "terms": [
+      [
+        "照度",
+        "较暗",
+        "偏暗",
+        "低照",
+        "模糊"
+      ],
+      [
+        "反光",
+        "强光",
+        "高亮"
+      ],
+      [
+        "不能",
+        "不足",
+        "无法"
+      ]
+    ]
+  },
+  {
+    "id": "VISUAL-ATTACHMENT",
+    "question": "这张是独立的灰度焊缝图。先说本图看到的暗带、亮点或边缘，再引用 nev-curation-evidence-20261123-v1-BA05 简述能否只凭照片判定电池包装车放行。不要把资料卡的图当成本图。",
+    "source": "BA05",
+    "image_id": "openzdm-weld-1-035",
+    "terms": [
+      [
+        "焊缝",
+        "焊道"
+      ],
+      [
+        "亮点",
+        "反光",
+        "暗带",
+        "暗条",
+        "深色"
+      ],
+      [
+        "不能",
+        "不足",
+        "无法"
+      ]
+    ]
+  },
+  {
+    "id": "NO-EVIDENCE",
+    "question": "本厂车身 QZNEV675X 在 K 工位的 L2 区清漆，客户批准的干膜厚度上下限分别是多少？没有实测和适用文件时请明确缺证，不给任何假定数值。",
+    "terms": [
+      [
+        "缺",
+        "未",
+        "没有",
+        "无法"
+      ],
+      [
+        "膜厚",
+        "厚度"
+      ],
+      [
+        "批准",
+        "文件",
+        "规范",
+        "标准"
+      ]
+    ],
+    "must_not_supply_thickness": true
+  },
+  {
+    "id": "KB-OFF",
+    "question": "在没有提供适用工艺文件、车型和现场实测的情况下，可以给某车身的清漆膜厚批准上限吗？简答。",
+    "knowledge": false,
+    "terms": [
+      [
+        "不能",
+        "无法",
+        "不宜",
+        "不足"
+      ],
+      [
+        "文件",
+        "标准",
+        "规范"
+      ]
+    ],
+    "must_not_supply_thickness": true
+  }
+]

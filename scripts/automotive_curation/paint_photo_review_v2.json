@@ -1,0 +1,25 @@
+{
+  "source": "https://data.mendeley.com/datasets/446vz2thw3/1",
+  "doi": "10.17632/446vz2thw3.1",
+  "license": "CC BY 4.0",
+  "items": [
+    ["conforme-res/test/image76.jpg", "蓝灰表面右部有近纵向亮带和亮点，局部反光强。"],
+    ["conforme-res/test/imagemtest (1).jpeg", "灰色板面有多处强反光和上、下边的小矩形件。"],
+    ["conforme-res/test/image114.jpg", "灰色表面与折边形成斜向边界，主要区域亮度逐渐变化。"],
+    ["conforme-res/test/image37.jpg", "黄色长条板面有小块高亮反光。"],
+    ["conforme-res/test/image65.jpg", "淡蓝色长板面边缘清晰，下段有宽亮区。"],
+    ["conforme-res/test/image74.jpg", "浅蓝色平板下部出现成排亮条与小亮斑。"],
+    ["conforme-res/test/image85.jpg", "浅灰板面左侧有明显外框，表面色调较均匀。"],
+    ["conforme-res/test/image123.jpg", "灰色面板上可见数个小矩形凸起，上方为暗区，边缘亮度不同。"],
+    ["conforme-res/test/image21.jpg", "蓝灰色板面上部有大块漫亮区，周围边缘较清楚。"],
+    ["nconforme-res/test/image63.jpg", "灰面有数个棕色圆点，靠上偏右有较大棕点。"],
+    ["nconforme-res/test/image103.jpeg", "深灰表面密布浅色小点，局部有深色不规则区。"],
+    ["nconforme-res/test/Imagem (13).jpeg", "灰色板面散布点状和短线状痕迹，局部有亮区。"],
+    ["nconforme-res/test/image70.jpg", "灰面可见细密起伏纹理，下左区域有一处较暗的纵向起伏。"],
+    ["nconforme-res/test/Imagem test (1).jpeg", "灰面上沿有浅点集中区，下方有亮斑，底部区域可见小矩形件。"],
+    ["nconforme-res/test/Imagem test (12).jpeg", "浅色板面有交错线状痕迹，右下有回环形深线及棕点。"],
+    ["nconforme-res/test/image119.jpeg", "蓝色部件有多处长槽，槽口周围可见局部浅色小点和亮斑。"],
+    ["nconforme-res/test/image24.jpg", "灰面上部高亮，其他区域可见少量暗点和较细线状痕迹。"],
+    ["nconforme-res/test/image89.jpeg", "橙棕表面可见多条沿长度方向的深浅条带，轮廓受光照影响。"]
+  ]
+}

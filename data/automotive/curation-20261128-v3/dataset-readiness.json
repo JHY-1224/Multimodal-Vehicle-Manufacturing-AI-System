@@ -1,0 +1,35 @@
+{
+  "text": {
+    "train": 85,
+    "validation": 14,
+    "test": 25
+  },
+  "vision_training": {
+    "real_photos": 76,
+    "acquisition_groups": {
+      "20230606": 12,
+      "20230607": 6,
+      "20231004": 12,
+      "20240729": 9,
+      "20230628": 4,
+      "20230609": 4,
+      "20250311": 29
+    },
+    "total": 92
+  },
+  "visual_eval_forms": {
+    "development": 4,
+    "locked": 8
+  },
+  "visual_eval_metal": 48,
+  "primary_metal_scenes": 40,
+  "checked_text_question_and_source_overlap": 0,
+  "train_eval_exact_image_overlap": 0,
+  "real_train_eval_dhash128_distance_le_6": 0,
+  "archive_sha256": "b0557998b84d44b15badeb45d0d76f73acf9fbd3e078b569df3ff6d1681cf865",
+  "target_vehicle_field_expert_images": 0,
+  "expert_reviewed": false,
+  "model_accuracy": null,
+  "upstream_screened_metal_scenes": 8,
+  "upstream_screened_inputs": "evaluation/metal-photo/upstream-screened-v1/inputs.jsonl"
+}

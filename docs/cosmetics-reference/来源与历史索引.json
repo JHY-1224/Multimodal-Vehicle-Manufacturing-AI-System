@@ -1,0 +1,4353 @@
+{
+  "date": "2026-11-23",
+  "attached_project": "化妆品喷涂AI智能系统",
+  "reference_clone": "../Cosmetics-Spray-Manufacturing-AI-System",
+  "reference_commit": "01ed5d92afd1ebd642b48aa7c2c29ff8869c6c0c",
+  "docs": [
+    {
+      "path": "AGENTS.md",
+      "sha256": "8d24c5a53222874d99789fd27367bd55ef94f94ace5f5467784ac554d16005bf",
+      "lines": 4217,
+      "clone_compare": "same",
+      "sections": [
+        {
+          "line": 7,
+          "title": "项目执行补充规范"
+        },
+        {
+          "line": 47,
+          "title": "大型依赖和模型下载"
+        },
+        {
+          "line": 60,
+          "title": "1. 本文用途、事实优先级与执行规则"
+        },
+        {
+          "line": 77,
+          "title": "2. 项目定位、版本与目录身份"
+        },
+        {
+          "line": 108,
+          "title": "3. 系统组成、信任边界与端到端数据流"
+        },
+        {
+          "line": 132,
+          "title": "4. 请求、身份、隔离、事务与错误约定"
+        },
+        {
+          "line": 150,
+          "title": "5. 基础台账、两类工艺、路线与工艺配方"
+        },
+        {
+          "line": 161,
+          "title": "6. 原件、采集、视觉输入、映射治理与恢复"
+        },
+        {
+          "line": 189,
+          "title": "7. 异常触发、追溯身份与统计口径"
+        },
+        {
+          "line": 199,
+          "title": "8. 案件、整改方案、审批、执行、复测和放行"
+        },
+        {
+          "line": 227,
+          "title": "9. 五维证据诊断、模型协议、预算与并发"
+        },
+        {
+          "line": 245,
+          "title": "10. 知识、检索、专家贡献、条件字典与学习治理"
+        },
+        {
+          "line": 262,
+          "title": "11. 工业治理、标准判定、计划覆盖与工艺候选"
+        },
+        {
+          "line": 298,
+          "title": "12. 材料、库存、混配、实际称量和耗用"
+        },
+        {
+          "line": 312,
+          "title": "13. 订单、BOM、需求展开与交期边界"
+        },
+        {
+          "line": 323,
+          "title": "14. 原始单据、退料、发票与成本对账"
+        },
+        {
+          "line": 334,
+          "title": "15. 数字任务、预授权、独立逐次审核与租约"
+        },
+        {
+          "line": 349,
+          "title": "16. 外部业务命令、强幂等、签名回执与恢复冻结"
+        },
+        {
+          "line": 367,
+          "title": "17. 六职责助手、七类业务能力与工具调用账本"
+        },
+        {
+          "line": 384,
+          "title": "18. Outbox、Worker、中心站点同步与配置分发"
+        },
+        {
+          "line": 411,
+          "title": "19. 工作台、筛选、分页、导入导出与未知提交"
+        },
+        {
+          "line": 425,
+          "title": "20. 配置、受控连接、可观测性与就绪检查"
+        },
+        {
+          "line": 435,
+          "title": "21. 迁移、备份、恢复、离线包与部署"
+        },
+        {
+          "line": 449,
+          "title": "22. 模型资料、下载、数据准备和 LoRA 训练"
+        },
+        {
+          "line": 481,
+          "title": "23. 模型验证、开发题库、推理服务和业务接入"
+        },
+        {
+          "line": 496,
+          "title": "24. 验证策略、运行命令与本次文档维护边界"
+        },
+        {
+          "line": 508,
+          "title": "隔离业务回归，可用 -- 之后指定受影响测试"
+        },
+        {
+          "line": 510,
+          "title": "只读前置环境检查"
+        },
+        {
+          "line": 512,
+          "title": "前端类型与构建检查；若现有dist被服务使用，应通过既有构建配置隔离输出"
+        },
+        {
+          "line": 515,
+          "title": "pnpm build 会写构建产物，按实际授权和输出目录执行"
+        },
+        {
+          "line": 528,
+          "title": "25. 全部后端模块与函数定位索引"
+        },
+        {
+          "line": 602,
+          "title": "26. 全部前端源码与构建入口"
+        },
+        {
+          "line": 635,
+          "title": "27. 全量 HTTP 路由声明索引"
+        },
+        {
+          "line": 816,
+          "title": "28. 全部持久模型、字段和数据库约束"
+        },
+        {
+          "line": 1882,
+          "title": "29. 全部 Pydantic 输入/输出合同与校验边界"
+        },
+        {
+          "line": 3676,
+          "title": "30. 全量 Settings 默认值和环境变量"
+        },
+        {
+          "line": 3744,
+          "title": "31. 完整角色动作权限与列表资源白名单"
+        },
+        {
+          "line": 3820,
+          "title": "32. 维护脚本、模型脚本及部署文件索引"
+        },
+        {
+          "line": 3872,
+          "title": "33. 全部测试与场景覆盖索引"
+        },
+        {
+          "line": 3946,
+          "title": "34. 错误码定位与静态快照说明"
+        },
+        {
+          "line": 4004,
+          "title": "35. 独立PC工艺助手增量（2026-10-26）"
+        },
+        {
+          "line": 4017,
+          "title": "36. 工业提示词与加量提醒增量（2026-10-26）"
+        },
+        {
+          "line": 4031,
+          "title": "37. 最终云端工作流与公开发布增量（2026-10-26）"
+        },
+        {
+          "line": 4179,
+          "title": "38. 源码正确性与云端运行的同步边界（2026-10-27）"
+        },
+        {
+          "line": 4189,
+          "title": "39. 轻量试用目标与持续经验记录（2026-10-27）"
+        },
+        {
+          "line": 4203,
+          "title": "40. 本轮轻量范围与未来重量级路线（最新用户约定，2026-10-27）"
+        }
+      ]
+    },
+    {
+      "path": "DATA_LICENSE.md",
+      "sha256": "06f7412fa1e596083c6446d37a29d13bbc2e6b462e602fc0cd0a33cef5549328",
+      "lines": 31,
+      "clone_compare": "same",
+      "sections": [
+        {
+          "line": 1,
+          "title": "默认训练数据的许可与署名"
+        },
+        {
+          "line": 25,
+          "title": "2026-10-28 发布范围更新"
+        },
+        {
+          "line": 29,
+          "title": "2026-10-31预学习图片资料"
+        }
+      ]
+    },
+    {
+      "path": "README.md",
+      "sha256": "12e09c0aaada641f4631cacc5c738dfbef68a4e7f94fff842b2b017b57a10f46",
+      "lines": 33,
+      "clone_compare": "different_or_missing",
+      "sections": [
+        {
+          "line": 1,
+          "title": "涂镀智溯 · 化妆品包材工艺与质量开发项目"
+        },
+        {
+          "line": 5,
+          "title": "开始开发测试"
+        },
+        {
+          "line": 15,
+          "title": "目录和职责"
+        },
+        {
+          "line": 27,
+          "title": "数据、版本和交付"
+        }
+      ]
+    },
+    {
+      "path": "TRAINING_ARCHITECTURE.md",
+      "sha256": "69b68c890434228494414707121fee91d388835249fa4e6c66cdfee1bc4f5118",
+      "lines": 63,
+      "clone_compare": "same",
+      "sections": [
+        {
+          "line": 1,
+          "title": "图文训练数据与参考实现"
+        },
+        {
+          "line": 8,
+          "title": "数据是什么"
+        },
+        {
+          "line": 36,
+          "title": "本轮整理结果"
+        },
+        {
+          "line": 48,
+          "title": "与参考项目的区别及原因"
+        }
+      ]
+    },
+    {
+      "path": "assistant_app/README.md",
+      "sha256": "3c8556aef2b6ef613219ed17fde47d1a9c00082fec554a48c2437db710e3e5ee",
+      "lines": 209,
+      "clone_compare": "same",
+      "sections": [
+        {
+          "line": 1,
+          "title": "涂镀智溯 · 多模态工艺助手"
+        },
+        {
+          "line": 13,
+          "title": "历史连接和验证事实（2026-10-26）"
+        },
+        {
+          "line": 30,
+          "title": "Mac 开发测试与 5002"
+        },
+        {
+          "line": 56,
+          "title": "干净环境部署"
+        },
+        {
+          "line": 72,
+          "title": "模型配置与切换"
+        },
+        {
+          "line": 122,
+          "title": "9B独立训练入口"
+        },
+        {
+          "line": 127,
+          "title": "在已有获准GPU训练环境、项目根目录；先离线检查"
+        },
+        {
+          "line": 129,
+          "title": "用户另行决定训练时执行，不随网页启动"
+        },
+        {
+          "line": 137,
+          "title": "请求、会话和图片"
+        },
+        {
+          "line": 163,
+          "title": "API"
+        },
+        {
+          "line": 187,
+          "title": "飞书：手机入口"
+        },
+        {
+          "line": 203,
+          "title": "验证证据与边界"
+        }
+      ]
+    },
+    {
+      "path": "assistant_app/configs/model_profiles/README.md",
+      "sha256": "7f6c610335851f7bcebe0f9cb7004e181b28bc5e7ee9c1f02a0d7c11688e4e52",
+      "lines": 30,
+      "clone_compare": "same",
+      "sections": [
+        {
+          "line": 1,
+          "title": "助手模型选择目录"
+        }
+      ]
+    },
+    {
+      "path": "assistant_app/design-qa.md",
+      "sha256": "a5dbbf81090473ccac752b2b3e5e0920ac89b57c115a151dcfbf590ec90fecb2",
+      "lines": 30,
+      "clone_compare": "same",
+      "sections": [
+        {
+          "line": 1,
+          "title": "PC工艺助手视觉核对"
+        },
+        {
+          "line": 5,
+          "title": "视觉依据与范围"
+        },
+        {
+          "line": 13,
+          "title": "检查结论"
+        },
+        {
+          "line": 22,
+          "title": "迭代记录"
+        },
+        {
+          "line": 28,
+          "title": "剩余说明"
+        }
+      ]
+    },
+    {
+      "path": "data/evaluation-inputs/README.md",
+      "sha256": "a9d8d3f83300ce3d18786ce8c50b04b0be1c0afc955225ee651f3153841b6531",
+      "lines": 5,
+      "clone_compare": "same",
+      "sections": [
+        {
+          "line": 1,
+          "title": "可复现的开发请求"
+        }
+      ]
+    },
+    {
+      "path": "data/text-training/README.md",
+      "sha256": "9fd4032e53eedb704cd5e9a33b4ec417aeefddf3aa9331f4e4828294595e7940",
+      "lines": 7,
+      "clone_compare": "same",
+      "sections": [
+        {
+          "line": 1,
+          "title": "版本化文本训练资料"
+        }
+      ]
+    },
+    {
+      "path": "day1/1-raw-data/README.md",
+      "sha256": "4614634ac165e1aaf05b17c5d26b3680d9f7a749017f2ca010e0c5686b96799d",
+      "lines": 8,
+      "clone_compare": "same",
+      "sections": [
+        {
+          "line": 1,
+          "title": "原始数据入口"
+        }
+      ]
+    },
+    {
+      "path": "day1/2-prepare-data/DATA_CARD.md",
+      "sha256": "aa43e59186c1252afd1f48cbef3cc79b86564eaa12ca5da0c83b945d9ab73cd3",
+      "lines": 17,
+      "clone_compare": "same",
+      "sections": [
+        {
+          "line": 1,
+          "title": "数据卡"
+        }
+      ]
+    },
+    {
+      "path": "day2/1-validation/README.md",
+      "sha256": "77f670d8c6b76a8d89a5dce829e66027d41820ed2e833c1fccdcae7fdff994fb",
+      "lines": 5,
+      "clone_compare": "same",
+      "sections": [
+        {
+          "line": 1,
+          "title": "服务集成前验证"
+        }
+      ]
+    },
+    {
+      "path": "day2/2-fastapi/README.md",
+      "sha256": "be00c16ffee6f7ea0770d2bb5046b86ec7f49f09208214733b06b9bc09e32f65",
+      "lines": 4,
+      "clone_compare": "same",
+      "sections": [
+        {
+          "line": 1,
+          "title": "FastAPI 层"
+        }
+      ]
+    },
+    {
+      "path": "day2/3-quality-integration/README.md",
+      "sha256": "e3bd98175113accdc9928394d309d6b6a4addda1994efb076ac7ce1ebaba0a89",
+      "lines": 7,
+      "clone_compare": "same",
+      "sections": [
+        {
+          "line": 1,
+          "title": "化妆品业务接入位置"
+        }
+      ]
+    },
+    {
+      "path": "day2/4-notification/README.md",
+      "sha256": "88763bffba4b170b0363ffeceeb530d76b4ca0aca2785c15971f056fe7316cf1",
+      "lines": 6,
+      "clone_compare": "same",
+      "sections": [
+        {
+          "line": 1,
+          "title": "通知扩展位置"
+        }
+      ]
+    },
+    {
+      "path": "docs/ALIYUN_BACKUP_20261027.md",
+      "sha256": "929e0d9519e727e26d38475d6ca68832cbf98598a15304de88a31fffad0e9bbc",
+      "lines": 41,
+      "clone_compare": "same",
+      "sections": [
+        {
+          "line": 1,
+          "title": "云端阿里云备用配置与重启记录"
+        },
+        {
+          "line": 5,
+          "title": "当前可选项"
+        },
+        {
+          "line": 16,
+          "title": "原因与处理"
+        },
+        {
+          "line": 26,
+          "title": "实际验证"
+        },
+        {
+          "line": 37,
+          "title": "持续经验记录"
+        }
+      ]
+    },
+    {
+      "path": "docs/ARCHITECTURE_AND_WORKFLOWS.md",
+      "sha256": "4e8cad554527b355c423c103c9b35564a63fe8b26aa57a81cd7a639903b921b0",
+      "lines": 121,
+      "clone_compare": "same",
+      "sections": [
+        {
+          "line": 1,
+          "title": "技术与业务手册（已合并）"
+        }
+      ]
+    },
+    {
+      "path": "docs/CLOUD_QUICKSTART.md",
+      "sha256": "4db3f784bae25706c5eae03f0ab53933e83ae3c4455686d814460e8dbf297043",
+      "lines": 155,
+      "clone_compare": "same",
+      "sections": [
+        {
+          "line": 3,
+          "title": "云端开发与历史训练操作手册"
+        },
+        {
+          "line": 7,
+          "title": "固定位置"
+        },
+        {
+          "line": 25,
+          "title": "1. 进入代码和已有环境"
+        },
+        {
+          "line": 29,
+          "title": "本次已验证的训练环境；不要用 base Python 代替"
+        },
+        {
+          "line": 45,
+          "title": "2. 数据与训练"
+        },
+        {
+          "line": 62,
+          "title": "第一次先跑1步CUDA冒烟；成功后去掉 --max-steps 1 生成新的正式开发run"
+        },
+        {
+          "line": 65,
+          "title": "冒烟成功后，运行完整1 epoch开发微调，输出到全新run"
+        },
+        {
+          "line": 71,
+          "title": "3. 登记一个服务"
+        },
+        {
+          "line": 84,
+          "title": "4. 运行时核验"
+        },
+        {
+          "line": 102,
+          "title": "5. 启动vLLM与网页"
+        },
+        {
+          "line": 145,
+          "title": "使用已获准的历史训练归档"
+        },
+        {
+          "line": 149,
+          "title": "2026-10-26 训练接线验证记录"
+        }
+      ]
+    },
+    {
+      "path": "docs/DATA_LICENSE.md",
+      "sha256": "cbbab167bfa4f85d61f224e1c4a10034de2666f424cd983f61bc1f769fe54275",
+      "lines": 31,
+      "clone_compare": "same",
+      "sections": [
+        {
+          "line": 1,
+          "title": "默认训练数据的许可与署名"
+        },
+        {
+          "line": 25,
+          "title": "2026-10-28 发布范围更新"
+        },
+        {
+          "line": 29,
+          "title": "2026-10-31预学习图片资料"
+        }
+      ]
+    },
+    {
+      "path": "docs/DEPLOYMENT_AND_OPERATIONS.md",
+      "sha256": "75b860cb2c637936e67e9c267326e20a3679715dec34fc6204dd4a4575adda61",
+      "lines": 16,
+      "clone_compare": "same",
+      "sections": [
+        {
+          "line": 1,
+          "title": "部署与运维手册（已合并）"
+        }
+      ]
+    },
+    {
+      "path": "docs/EVALUATION_HANDOFF.md",
+      "sha256": "43551d28e40d7d3a4bfb63adfa4ff62d62967e8fd2dec22612c6db323d4c8304",
+      "lines": 246,
+      "clone_compare": "same",
+      "sections": [
+        {
+          "line": 1,
+          "title": "云端测试包与当前验收状态（更新至2026-10-27）"
+        },
+        {
+          "line": 3,
+          "title": "当前范围：基础/中等轻量试用（覆盖下方旧114题与训练计划）"
+        },
+        {
+          "line": 19,
+          "title": "最新接续：90%实验目标与经验归档（优先于下方历史状态）"
+        },
+        {
+          "line": 33,
+          "title": "2026-10-27源码修复与运行问题的边界"
+        },
+        {
+          "line": 47,
+          "title": "2026-10-27最新增量：新run已完成，训练回放与完整同步"
+        },
+        {
+          "line": 61,
+          "title": "最新接续：停止符根因已复现，8B服务回归与9B教学补充新run"
+        },
+        {
+          "line": 96,
+          "title": "最新进度：9B新run训练与两模型验收"
+        },
+        {
+          "line": 125,
+          "title": "下一步：compare已完成，排查8B复读"
+        },
+        {
+          "line": 189,
+          "title": "当前事实"
+        },
+        {
+          "line": 199,
+          "title": "保存内容"
+        },
+        {
+          "line": 207,
+          "title": "分轮顺序"
+        },
+        {
+          "line": 216,
+          "title": "评分与通过边界"
+        },
+        {
+          "line": 222,
+          "title": "单独上传、解压和运行"
+        },
+        {
+          "line": 237,
+          "title": "完整开发回归：8B和9B依次执行，不同时占GPU"
+        },
+        {
+          "line": 240,
+          "title": "仅在开发方案冻结、人工核验完毕后执行封存测试"
+        }
+      ]
+    },
+    {
+      "path": "docs/FACTORY_IMAGE_CASES.md",
+      "sha256": "5610c1caff2701b0e64c3039e94b4b2eaf88e42d070520d1d5fe1bfab26c0dfc",
+      "lines": 46,
+      "clone_compare": "same",
+      "sections": [
+        {
+          "line": 1,
+          "title": "工厂实际进什么图片，怎样验证每日图片知识库"
+        },
+        {
+          "line": 5,
+          "title": "“是OpenCV吗”的准确含义"
+        },
+        {
+          "line": 11,
+          "title": "常见样式与可读范围"
+        },
+        {
+          "line": 23,
+          "title": "已核实的公开案例"
+        },
+        {
+          "line": 32,
+          "title": "本轮100张真实图片的清单与边界"
+        },
+        {
+          "line": 40,
+          "title": "采用的识图与检索路线"
+        }
+      ]
+    },
+    {
+      "path": "docs/FINETUNED_MODEL_TEST_20261026.md",
+      "sha256": "43ba0aeec30c2ad6ee5aa6c2c65802f27c0c4bbaf49b467893b105d127591a69",
+      "lines": 109,
+      "clone_compare": "same",
+      "sections": [
+        {
+          "line": 1,
+          "title": "微调模型 10月26日测试准备"
+        },
+        {
+          "line": 7,
+          "title": "已有训练结果"
+        },
+        {
+          "line": 19,
+          "title": "云端先保留产物"
+        },
+        {
+          "line": 25,
+          "title": "明天执行顺序"
+        },
+        {
+          "line": 103,
+          "title": "明天保留的结果"
+        }
+      ]
+    },
+    {
+      "path": "docs/FINETUNED_RELEASE_20261028.md",
+      "sha256": "f2be3496ebab90722fac7d2463cbcb558f05ab149711bba7402dcdeb617191ed",
+      "lines": 58,
+      "clone_compare": "same",
+      "sections": [
+        {
+          "line": 1,
+          "title": "2026-10-28 微调后交付"
+        },
+        {
+          "line": 7,
+          "title": "源码与实际服务状态"
+        },
+        {
+          "line": 17,
+          "title": "官方基座，只提供下载链接"
+        },
+        {
+          "line": 26,
+          "title": "必须交付的微调参数"
+        }
+      ]
+    },
+    {
+      "path": "docs/FINE_TUNING_LESSONS.md",
+      "sha256": "375adfbd0250c6bcb3322691108bc1bc5cb08037e4cbb0194289ce528e08d79f",
+      "lines": 97,
+      "clone_compare": "same",
+      "sections": [
+        {
+          "line": 1,
+          "title": "轻量 Qwen 微调与部署经验账本"
+        },
+        {
+          "line": 23,
+          "title": "统一提示词与特殊情况（用户明确要求）"
+        },
+        {
+          "line": 37,
+          "title": "本轮目标与统计口径"
+        },
+        {
+          "line": 57,
+          "title": "经验与证据"
+        },
+        {
+          "line": 78,
+          "title": "接下来的优化顺序"
+        },
+        {
+          "line": 86,
+          "title": "本地证据与持续记录约定"
+        },
+        {
+          "line": 95,
+          "title": "2026-10-28 客户交付指令验收"
+        }
+      ]
+    },
+    {
+      "path": "docs/GITEE_RESULT_README.md",
+      "sha256": "c5b992ebd6b99e4a48d9fab995814dfa25006a4e5e672dac04ea7ab015093f7e",
+      "lines": 139,
+      "clone_compare": "same",
+      "sections": [
+        {
+          "line": 1,
+          "title": "涂镀智溯 · 微调后可运行交付版"
+        },
+        {
+          "line": 5,
+          "title": "1. 获取项目并启动"
+        },
+        {
+          "line": 15,
+          "title": "只检测，不安装、不启动"
+        },
+        {
+          "line": 18,
+          "title": "下载依赖与模型、校验并恢复现成产物，随后启动"
+        },
+        {
+          "line": 20,
+          "title": "等价写法：python3 scripts/setup_finetuned.py"
+        },
+        {
+          "line": 49,
+          "title": "2. 根据检测结果选择环境"
+        },
+        {
+          "line": 78,
+          "title": "3. 打开、停止与再次启动"
+        },
+        {
+          "line": 105,
+          "title": "4. 每日新增图片与人工纠错"
+        },
+        {
+          "line": 121,
+          "title": "5. 随仓库提供的预学习知识"
+        }
+      ]
+    },
+    {
+      "path": "docs/HEAVYWEIGHT_DOCUMENT_VISION_BACKLOG_20261102.md",
+      "sha256": "840a44a8e74fba306ad2286f7ceface1c29acdf4c6974f5dc8c3299b345bb0b6",
+      "lines": 35,
+      "clone_compare": "same",
+      "sections": [
+        {
+          "line": 1,
+          "title": "重量级升级待办：密集文档图片与视觉耗时（2026-11-02）"
+        },
+        {
+          "line": 3,
+          "title": "当前决定"
+        },
+        {
+          "line": 7,
+          "title": "本次真实观察"
+        },
+        {
+          "line": 15,
+          "title": "固定环境与回退位置"
+        },
+        {
+          "line": 23,
+          "title": "下次升级应做的工作（尚未执行）"
+        },
+        {
+          "line": 33,
+          "title": "收尾时补充核对（未继续测试）"
+        }
+      ]
+    },
+    {
+      "path": "docs/KNOWLEDGE_BASE.md",
+      "sha256": "3e755eaae5930ceacb3277cea2924703b953078d8fc1bd67b26f1759e658b1ea",
+      "lines": 180,
+      "clone_compare": "different_or_missing",
+      "sections": [
+        {
+          "line": 1,
+          "title": "工厂图文知识库使用与实现说明"
+        },
+        {
+          "line": 11,
+          "title": "使用入口"
+        },
+        {
+          "line": 22,
+          "title": "每日图片导入"
+        },
+        {
+          "line": 61,
+          "title": "纯图片的处理和管理"
+        },
+        {
+          "line": 73,
+          "title": "文档与当前检索能力"
+        },
+        {
+          "line": 103,
+          "title": "Human-in-the-Loop纠错"
+        },
+        {
+          "line": 114,
+          "title": "容量、故障和模型调用"
+        },
+        {
+          "line": 149,
+          "title": "私有保存与备份恢复"
+        },
+        {
+          "line": 168,
+          "title": "实现导航与验证"
+        },
+        {
+          "line": 176,
+          "title": "知识库长响应配置与未确认观察"
+        }
+      ]
+    },
+    {
+      "path": "docs/LIGHTWEIGHT_OPTIMIZATION_20261028.md",
+      "sha256": "dabf81ae7e0382ea635aa3efe7b07d9b83280d10c3eedbe651fa28e35616075c",
+      "lines": 62,
+      "clone_compare": "same",
+      "sections": [
+        {
+          "line": 1,
+          "title": "2026-10-28 轻量服务优化记录"
+        },
+        {
+          "line": 7,
+          "title": "有依据的改动"
+        },
+        {
+          "line": 13,
+          "title": "已执行与边界"
+        },
+        {
+          "line": 19,
+          "title": "可复现版本"
+        },
+        {
+          "line": 30,
+          "title": "持续经验与私有原件"
+        },
+        {
+          "line": 38,
+          "title": "v6完整结果与训练覆盖复核（2026-10-28接续）"
+        }
+      ]
+    },
+    {
+      "path": "docs/LIGHTWEIGHT_PILOT_20261027_RESULT.md",
+      "sha256": "7078564cfbab2b7eda6a9169d797bfd9532d86674e513dc032a0e88ddd6aa431",
+      "lines": 76,
+      "clone_compare": "same",
+      "sections": [
+        {
+          "line": 1,
+          "title": "2026-10-27 轻量Qwen本轮结果与休息交接"
+        },
+        {
+          "line": 5,
+          "title": "题集与评分边界"
+        },
+        {
+          "line": 23,
+          "title": "13题未通过与保留的方法"
+        },
+        {
+          "line": 43,
+          "title": "已完成的结构修复与云端部署"
+        },
+        {
+          "line": 52,
+          "title": "固定版本与证据"
+        },
+        {
+          "line": 70,
+          "title": "当前服务与暂停边界"
+        }
+      ]
+    },
+    {
+      "path": "docs/LIGHTWEIGHT_PILOT_AND_ROADMAP.md",
+      "sha256": "1a88f868ecd199634167f8fd34f7c76030b5822cf1e6742af9e5a32d45d42e1c",
+      "lines": 73,
+      "clone_compare": "same",
+      "sections": [
+        {
+          "line": 5,
+          "title": "轻量试用范围与进阶路线"
+        },
+        {
+          "line": 13,
+          "title": "当前轻量版：先获得可用的初次使用效果"
+        },
+        {
+          "line": 33,
+          "title": "对接录音中真正要先做的事"
+        },
+        {
+          "line": 43,
+          "title": "所有模型共用的提示词与未来知识库"
+        },
+        {
+          "line": 51,
+          "title": "后续进阶版：重量级Qwen多模态服务"
+        },
+        {
+          "line": 66,
+          "title": "本地记录位置"
+        }
+      ]
+    },
+    {
+      "path": "docs/MODEL_OPTIONS_20261027.md",
+      "sha256": "fb0c63a1938bd180b3de0d7bb5ef9b94c3580e714f5e7b4d316b8115b32036b0",
+      "lines": 33,
+      "clone_compare": "same",
+      "sections": [
+        {
+          "line": 1,
+          "title": "工厂试用模型选项与视觉模型用途核对"
+        },
+        {
+          "line": 5,
+          "title": "本次能力核对"
+        },
+        {
+          "line": 21,
+          "title": "最小必要改动"
+        },
+        {
+          "line": 29,
+          "title": "可复用经验"
+        }
+      ]
+    },
+    {
+      "path": "docs/MULTIMODAL_TRAINING.md",
+      "sha256": "ad26dd64c5bfa08bd292380dc7fd5f874546323a0db230d9e8d938ad4cfeb713",
+      "lines": 63,
+      "clone_compare": "same",
+      "sections": [
+        {
+          "line": 1,
+          "title": "图文训练数据与参考实现"
+        },
+        {
+          "line": 8,
+          "title": "数据是什么"
+        },
+        {
+          "line": 36,
+          "title": "本轮整理结果"
+        },
+        {
+          "line": 48,
+          "title": "与参考项目的区别及原因"
+        }
+      ]
+    },
+    {
+      "path": "docs/PROJECT_MANUAL.md",
+      "sha256": "3962eaf27d0679f67bde25fb52ed5fa2738db452e301dd68ed995ceb7664af1d",
+      "lines": 5953,
+      "clone_compare": "same",
+      "sections": [
+        {
+          "line": 1,
+          "title": "涂镀智溯完整项目功能与逻辑手册"
+        },
+        {
+          "line": 13,
+          "title": "工艺助手与图文知识库"
+        },
+        {
+          "line": 61,
+          "title": "工业品质与业务协同平台"
+        },
+        {
+          "line": 77,
+          "title": "企业升级：当前实际代码与执行边界"
+        },
+        {
+          "line": 235,
+          "title": "使用本机已有Node、Chrome和当前隔离构建；model组默认使用本机HTTP参考模型。"
+        },
+        {
+          "line": 237,
+          "title": "显式添加 --model-config var/enterprise-preview-0012/model-private.json 才使用真实提供商；只允许单独model组。"
+        },
+        {
+          "line": 1942,
+          "title": "--python /path/to/offline-venv/bin/python 可复验已安装的离线环境。"
+        },
+        {
+          "line": 1946,
+          "title": "若原dist正由其他服务使用，请改用唯一新目录进行隔离构建："
+        },
+        {
+          "line": 1948,
+          "title": "返回仓库根目录；PATH需可执行Node.js，浏览器须本机已安装："
+        },
+        {
+          "line": 1951,
+          "title": "默认四组共12场景；只复验新增组可加 --suite reaudit。每次使用全新report-dir。"
+        },
+        {
+          "line": 1962,
+          "title": "文档导航"
+        },
+        {
+          "line": 1976,
+          "title": "完整功能、逻辑和字段说明"
+        },
+        {
+          "line": 1989,
+          "title": "项目目录"
+        },
+        {
+          "line": 2002,
+          "title": "历史基线：0011增量与验证"
+        },
+        {
+          "line": 2008,
+          "title": "已有项目一键运行"
+        },
+        {
+          "line": 2018,
+          "title": "从源码首次安装"
+        },
+        {
+          "line": 2035,
+          "title": "验证"
+        },
+        {
+          "line": 2063,
+          "title": "第一部分：技术与业务"
+        },
+        {
+          "line": 5049,
+          "title": "第二部分：部署与运维"
+        },
+        {
+          "line": 5442,
+          "title": "先将环境变量指向新建空数据库和空节点目录，再执行："
+        },
+        {
+          "line": 5523,
+          "title": "第三部分：验证与交付"
+        },
+        {
+          "line": 5819,
+          "title": "测试 RabbitMQ URL 由独立测试环境安全注入，不在命令行或报告写明文密码："
+        },
+        {
+          "line": 5828,
+          "title": "QUALITY_CUSTOMER_ENV 安全指向测试客户 .env；在目标 Linux 架构的联网准备机执行"
+        },
+        {
+          "line": 5830,
+          "title": "在离线目标机执行"
+        }
+      ]
+    },
+    {
+      "path": "docs/PUBLIC_README.md",
+      "sha256": "3e5dc71988528ce631157ba45562fe5e22aedc4614f2fa07decea955f0e76644",
+      "lines": 33,
+      "clone_compare": "same",
+      "sections": [
+        {
+          "line": 1,
+          "title": "涂镀智溯 · 化妆品包材工艺与质量开发项目"
+        },
+        {
+          "line": 5,
+          "title": "开始开发测试"
+        },
+        {
+          "line": 15,
+          "title": "目录和职责"
+        },
+        {
+          "line": 27,
+          "title": "数据、版本和交付"
+        }
+      ]
+    },
+    {
+      "path": "docs/QWEN_LIGHT_STABILITY_ACCEPTANCE.md",
+      "sha256": "00d818c164eac64263b9cbdb7b82c8f4005d815b004c083cfd49d6b67cb6bcae",
+      "lines": 27,
+      "clone_compare": "different_or_missing",
+      "sections": [
+        {
+          "line": 3,
+          "title": "Qwen轻量服务稳定性验收记录"
+        }
+      ]
+    },
+    {
+      "path": "docs/RELEASE_STATUS.md",
+      "sha256": "f20e06229c3776ee612ebcbdec62a850a60f9b56aff8ff5bc0a451446d54530a",
+      "lines": 39,
+      "clone_compare": "same",
+      "sections": [
+        {
+          "line": 3,
+          "title": "2026-10-27 的公开版本与候选状态"
+        },
+        {
+          "line": 26,
+          "title": "本次公开发布的实际状态（2026-10-26）"
+        }
+      ]
+    },
+    {
+      "path": "docs/SOURCE_AND_RELEASE_WORKFLOW.md",
+      "sha256": "2c489acbd3975173bdb5d046a6efd9ad24531ad2bec89d89132a30f36047f661",
+      "lines": 50,
+      "clone_compare": "same",
+      "sections": [
+        {
+          "line": 1,
+          "title": "Mac、GitHub、NVIDIA云端与Gitee工作流程"
+        },
+        {
+          "line": 14,
+          "title": "从Mac到云端"
+        },
+        {
+          "line": 31,
+          "title": "在确认的环境中校验；此命令不训练、不下载。"
+        },
+        {
+          "line": 38,
+          "title": "发布到Gitee"
+        }
+      ]
+    },
+    {
+      "path": "docs/SOURCE_INDEX.md",
+      "sha256": "30e3965e73f60801915b39bd2413ac4720c1ca07aca8fa3a536d4d277cdc3654",
+      "lines": 1818,
+      "clone_compare": "same",
+      "sections": [
+        {
+          "line": 1,
+          "title": "源码定义与入口索引"
+        },
+        {
+          "line": 5,
+          "title": "assistant_app/backend/app.py"
+        },
+        {
+          "line": 44,
+          "title": "assistant_app/backend/channels/__init__.py"
+        },
+        {
+          "line": 51,
+          "title": "assistant_app/backend/channels/feishu.py"
+        },
+        {
+          "line": 64,
+          "title": "assistant_app/backend/image_processing.py"
+        },
+        {
+          "line": 70,
+          "title": "assistant_app/backend/knowledge_api.py"
+        },
+        {
+          "line": 107,
+          "title": "assistant_app/backend/knowledge_consistency.py"
+        },
+        {
+          "line": 115,
+          "title": "assistant_app/backend/knowledge_embeddings.py"
+        },
+        {
+          "line": 133,
+          "title": "assistant_app/backend/knowledge_processing.py"
+        },
+        {
+          "line": 149,
+          "title": "assistant_app/backend/knowledge_sources.py"
+        },
+        {
+          "line": 160,
+          "title": "assistant_app/backend/knowledge_store.py"
+        },
+        {
+          "line": 189,
+          "title": "assistant_app/backend/model_catalog.py"
+        },
+        {
+          "line": 209,
+          "title": "assistant_app/backend/model_clients.py"
+        },
+        {
+          "line": 226,
+          "title": "assistant_app/backend/model_inventory.py"
+        },
+        {
+          "line": 234,
+          "title": "assistant_app/backend/orchestration.py"
+        },
+        {
+          "line": 246,
+          "title": "assistant_app/backend/prompts.py"
+        },
+        {
+          "line": 252,
+          "title": "assistant_app/backend/quantity_review.py"
+        },
+        {
+          "line": 257,
+          "title": "assistant_app/backend/runtime_prompts.py"
+        },
+        {
+          "line": 262,
+          "title": "assistant_app/backend/schemas.py"
+        },
+        {
+          "line": 272,
+          "title": "assistant_app/backend/security.py"
+        },
+        {
+          "line": 284,
+          "title": "assistant_app/backend/sessions.py"
+        },
+        {
+          "line": 301,
+          "title": "assistant_app/backend/settings.py"
+        },
+        {
+          "line": 307,
+          "title": "assistant_app/backend/visual_units.py"
+        },
+        {
+          "line": 311,
+          "title": "assistant_app/scripts/backup_knowledge.py"
+        },
+        {
+          "line": 318,
+          "title": "assistant_app/scripts/check_models.py"
+        },
+        {
+          "line": 323,
+          "title": "assistant_app/scripts/configure_qwen_light.py"
+        },
+        {
+          "line": 327,
+          "title": "assistant_app/scripts/import_labeled_images.py"
+        },
+        {
+          "line": 332,
+          "title": "assistant_app/scripts/launch_model.py"
+        },
+        {
+          "line": 338,
+          "title": "assistant_app/scripts/launch_qwen_light.py"
+        },
+        {
+          "line": 346,
+          "title": "assistant_app/scripts/preflight.py"
+        },
+        {
+          "line": 350,
+          "title": "assistant_app/scripts/restore_knowledge_release.py"
+        },
+        {
+          "line": 363,
+          "title": "assistant_app/scripts/run_assistant.py"
+        },
+        {
+          "line": 367,
+          "title": "assistant_app/scripts/run_feishu_ws.py"
+        },
+        {
+          "line": 372,
+          "title": "assistant_app/scripts/status_assistant.py"
+        },
+        {
+          "line": 377,
+          "title": "assistant_app/scripts/verify_prompt_policy.py"
+        },
+        {
+          "line": 383,
+          "title": "day1/0-download-model/1-download.py"
+        },
+        {
+          "line": 389,
+          "title": "day1/2-prepare-data/1-prepare_dataset.py"
+        },
+        {
+          "line": 393,
+          "title": "day1/2-prepare-data/2-tokenizer_preflight.py"
+        },
+        {
+          "line": 397,
+          "title": "day1/2-prepare-data/prepare_app_training.py"
+        },
+        {
+          "line": 404,
+          "title": "day1/2-prepare-data/prepare_balanced_teaching.py"
+        },
+        {
+          "line": 411,
+          "title": "day1/2-prepare-data/prepare_shared_policy_view.py"
+        },
+        {
+          "line": 416,
+          "title": "day1/2-prepare-data/prepare_teaching_supplement.py"
+        },
+        {
+          "line": 422,
+          "title": "day1/3-train/1-train.py"
+        },
+        {
+          "line": 426,
+          "title": "day1/4-validation/2-chat.py"
+        },
+        {
+          "line": 431,
+          "title": "day1/4-validation/3-test-adapter.py"
+        },
+        {
+          "line": 440,
+          "title": "day1/4-validation/capture_app_messages.py"
+        },
+        {
+          "line": 450,
+          "title": "day1/4-validation/diagnose_text_failures.py"
+        },
+        {
+          "line": 460,
+          "title": "day1/4-validation/probe_app_text.py"
+        },
+        {
+          "line": 467,
+          "title": "day1/4-validation/probe_teaching_holdout.py"
+        },
+        {
+          "line": 472,
+          "title": "day1/4-validation/probe_text_http.py"
+        },
+        {
+          "line": 478,
+          "title": "day1/4-validation/probe_text_policy.py"
+        },
+        {
+          "line": 483,
+          "title": "day1/4-validation/probe_text_reasoning.py"
+        },
+        {
+          "line": 488,
+          "title": "day1/4-validation/replay_text_training.py"
+        },
+        {
+          "line": 493,
+          "title": "day1/5-evaluation/build_cases.py"
+        },
+        {
+          "line": 504,
+          "title": "day1/generation.py"
+        },
+        {
+          "line": 508,
+          "title": "day1/multimodal/audit_supervision.py"
+        },
+        {
+          "line": 515,
+          "title": "day1/multimodal/audit_unit_typography.py"
+        },
+        {
+          "line": 519,
+          "title": "day1/multimodal/dataset.py"
+        },
+        {
+          "line": 526,
+          "title": "day1/multimodal/evaluate.py"
+        },
+        {
+          "line": 539,
+          "title": "day1/multimodal/evaluate_http.py"
+        },
+        {
+          "line": 547,
+          "title": "day1/multimodal/prepare_aligned.py"
+        },
+        {
+          "line": 554,
+          "title": "day1/multimodal/prepare_eval.py"
+        },
+        {
+          "line": 561,
+          "title": "day1/multimodal/prepare_images.py"
+        },
+        {
+          "line": 566,
+          "title": "day1/multimodal/probe_vision_policy.py"
+        },
+        {
+          "line": 571,
+          "title": "day1/multimodal/train_vl.py"
+        },
+        {
+          "line": 575,
+          "title": "day1/multimodal/verify_official_base.py"
+        },
+        {
+          "line": 581,
+          "title": "day1/multimodal/verify_vl.py"
+        },
+        {
+          "line": 586,
+          "title": "day1/pipeline.py"
+        },
+        {
+          "line": 601,
+          "title": "day2/5-service/service-v2.py"
+        },
+        {
+          "line": 612,
+          "title": "migrations/versions/0001_initial.py"
+        },
+        {
+          "line": 617,
+          "title": "migrations/versions/0002_sync_ack.py"
+        },
+        {
+          "line": 622,
+          "title": "migrations/versions/0003_knowledge_and_lab.py"
+        },
+        {
+          "line": 627,
+          "title": "migrations/versions/0004_line_scope.py"
+        },
+        {
+          "line": 632,
+          "title": "migrations/versions/0005_object_replication.py"
+        },
+        {
+          "line": 637,
+          "title": "migrations/versions/0006_knowledge_scopes.py"
+        },
+        {
+          "line": 642,
+          "title": "migrations/versions/0007_dispositions.py"
+        },
+        {
+          "line": 647,
+          "title": "migrations/versions/0008_identity_leases.py"
+        },
+        {
+          "line": 652,
+          "title": "migrations/versions/0009_distribution.py"
+        },
+        {
+          "line": 657,
+          "title": "migrations/versions/0010_delivery_integrity.py"
+        },
+        {
+          "line": 663,
+          "title": "migrations/versions/0011_expert_learning.py"
+        },
+        {
+          "line": 668,
+          "title": "migrations/versions/0012_enterprise_coordination.py"
+        },
+        {
+          "line": 673,
+          "title": "quality/actual_passages.py"
+        },
+        {
+          "line": 679,
+          "title": "quality/adapters.py"
+        },
+        {
+          "line": 693,
+          "title": "quality/agent.py"
+        },
+        {
+          "line": 711,
+          "title": "quality/anomalies.py"
+        },
+        {
+          "line": 716,
+          "title": "quality/app.py"
+        },
+        {
+          "line": 817,
+          "title": "quality/backup.py"
+        },
+        {
+          "line": 827,
+          "title": "quality/business_gateway.py"
+        },
+        {
+          "line": 847,
+          "title": "quality/business_protocol.py"
+        },
+        {
+          "line": 854,
+          "title": "quality/business_reference.py"
+        },
+        {
+          "line": 869,
+          "title": "quality/cli.py"
+        },
+        {
+          "line": 877,
+          "title": "quality/config.py"
+        },
+        {
+          "line": 884,
+          "title": "quality/costs.py"
+        },
+        {
+          "line": 889,
+          "title": "quality/db.py"
+        },
+        {
+          "line": 898,
+          "title": "quality/diagnostics.py"
+        },
+        {
+          "line": 909,
+          "title": "quality/digital_tasks.py"
+        },
+        {
+          "line": 930,
+          "title": "quality/dispositions.py"
+        },
+        {
+          "line": 940,
+          "title": "quality/distribution.py"
+        },
+        {
+          "line": 963,
+          "title": "quality/enterprise.py"
+        },
+        {
+          "line": 977,
+          "title": "quality/enterprise_api.py"
+        },
+        {
+          "line": 1023,
+          "title": "quality/enterprise_models.py"
+        },
+        {
+          "line": 1057,
+          "title": "quality/enterprise_schemas.py"
+        },
+        {
+          "line": 1116,
+          "title": "quality/evidence_tasks.py"
+        },
+        {
+          "line": 1123,
+          "title": "quality/exports.py"
+        },
+        {
+          "line": 1130,
+          "title": "quality/formulations.py"
+        },
+        {
+          "line": 1138,
+          "title": "quality/http_control.py"
+        },
+        {
+          "line": 1150,
+          "title": "quality/identity.py"
+        },
+        {
+          "line": 1158,
+          "title": "quality/imports.py"
+        },
+        {
+          "line": 1166,
+          "title": "quality/industrial_distribution.py"
+        },
+        {
+          "line": 1177,
+          "title": "quality/industrial_tools.py"
+        },
+        {
+          "line": 1190,
+          "title": "quality/ingestion.py"
+        },
+        {
+          "line": 1199,
+          "title": "quality/learning.py"
+        },
+        {
+          "line": 1266,
+          "title": "quality/learning_schemas.py"
+        },
+        {
+          "line": 1295,
+          "title": "quality/learning_tasks.py"
+        },
+        {
+          "line": 1311,
+          "title": "quality/maintenance.py"
+        },
+        {
+          "line": 1319,
+          "title": "quality/material_inventory.py"
+        },
+        {
+          "line": 1329,
+          "title": "quality/model_assistance.py"
+        },
+        {
+          "line": 1333,
+          "title": "quality/model_base.py"
+        },
+        {
+          "line": 1340,
+          "title": "quality/model_journal.py"
+        },
+        {
+          "line": 1349,
+          "title": "quality/models.py"
+        },
+        {
+          "line": 1383,
+          "title": "quality/observability.py"
+        },
+        {
+          "line": 1390,
+          "title": "quality/ontology.py"
+        },
+        {
+          "line": 1394,
+          "title": "quality/operations.py"
+        },
+        {
+          "line": 1407,
+          "title": "quality/process_decisions.py"
+        },
+        {
+          "line": 1412,
+          "title": "quality/quality_decisions.py"
+        },
+        {
+          "line": 1423,
+          "title": "quality/querying.py"
+        },
+        {
+          "line": 1432,
+          "title": "quality/readiness.py"
+        },
+        {
+          "line": 1437,
+          "title": "quality/recipes.py"
+        },
+        {
+          "line": 1450,
+          "title": "quality/records.py"
+        },
+        {
+          "line": 1459,
+          "title": "quality/regression.py"
+        },
+        {
+          "line": 1465,
+          "title": "quality/retrieval.py"
+        },
+        {
+          "line": 1470,
+          "title": "quality/schemas.py"
+        },
+        {
+          "line": 1506,
+          "title": "quality/scopes.py"
+        },
+        {
+          "line": 1511,
+          "title": "quality/sdk_control.py"
+        },
+        {
+          "line": 1525,
+          "title": "quality/security.py"
+        },
+        {
+          "line": 1538,
+          "title": "quality/service.py"
+        },
+        {
+          "line": 1574,
+          "title": "quality/sources.py"
+        },
+        {
+          "line": 1602,
+          "title": "quality/statistics.py"
+        },
+        {
+          "line": 1610,
+          "title": "quality/storage.py"
+        },
+        {
+          "line": 1621,
+          "title": "quality/supply.py"
+        },
+        {
+          "line": 1635,
+          "title": "quality/sync.py"
+        },
+        {
+          "line": 1666,
+          "title": "quality/templates.py"
+        },
+        {
+          "line": 1673,
+          "title": "quality/visual.py"
+        },
+        {
+          "line": 1678,
+          "title": "quality/worker.py"
+        },
+        {
+          "line": 1686,
+          "title": "quality/workspace.py"
+        },
+        {
+          "line": 1700,
+          "title": "scripts/advanced_browser_check.py"
+        },
+        {
+          "line": 1704,
+          "title": "scripts/audit_public_release.py"
+        },
+        {
+          "line": 1708,
+          "title": "scripts/benchmark.py"
+        },
+        {
+          "line": 1713,
+          "title": "scripts/bundle_checksums.py"
+        },
+        {
+          "line": 1719,
+          "title": "scripts/customer_package.py"
+        },
+        {
+          "line": 1724,
+          "title": "scripts/environment_preflight.py"
+        },
+        {
+          "line": 1728,
+          "title": "scripts/fetch_storage_reference.py"
+        },
+        {
+          "line": 1732,
+          "title": "scripts/industrial_browser_check.py"
+        },
+        {
+          "line": 1736,
+          "title": "scripts/install_customer.py"
+        },
+        {
+          "line": 1741,
+          "title": "scripts/multisite_check.py"
+        },
+        {
+          "line": 1749,
+          "title": "scripts/node_package.py"
+        },
+        {
+          "line": 1753,
+          "title": "scripts/prepare_customer_result.py"
+        },
+        {
+          "line": 1759,
+          "title": "scripts/prepare_local_offline.py"
+        },
+        {
+          "line": 1763,
+          "title": "scripts/prepare_public_release.py"
+        },
+        {
+          "line": 1769,
+          "title": "scripts/restore_finetuned_release.py"
+        },
+        {
+          "line": 1777,
+          "title": "scripts/run_finetuned_service.py"
+        },
+        {
+          "line": 1793,
+          "title": "scripts/run_local.py"
+        },
+        {
+          "line": 1799,
+          "title": "scripts/setup_finetuned.py"
+        },
+        {
+          "line": 1812,
+          "title": "scripts/verify_local.py"
+        },
+        {
+          "line": 1816,
+          "title": "scripts/verify_model_workflows.py"
+        }
+      ]
+    },
+    {
+      "path": "docs/VALIDATION_AND_DELIVERY.md",
+      "sha256": "7d84309c60815cc41a74b3e1717ecd4d1b6a7ea98b71fe174e603d446f097729",
+      "lines": 18,
+      "clone_compare": "same",
+      "sections": [
+        {
+          "line": 1,
+          "title": "验证与交付手册（已合并）"
+        }
+      ]
+    },
+    {
+      "path": "evaluation/README.md",
+      "sha256": "22008ed69412da94cd4f21c3455b78bef30653c02afb631d1d0f5469279e340f",
+      "lines": 53,
+      "clone_compare": "same",
+      "sections": [
+        {
+          "line": 1,
+          "title": "独立模型测试包"
+        },
+        {
+          "line": 5,
+          "title": "文件与范围"
+        },
+        {
+          "line": 13,
+          "title": "方式一：直接下载测试包"
+        },
+        {
+          "line": 26,
+          "title": "方式二：Git 只检出本目录"
+        },
+        {
+          "line": 42,
+          "title": "运行前提与顺序"
+        }
+      ]
+    },
+    {
+      "path": "evaluation/lightweight-pilot-v1/README.md",
+      "sha256": "0a8d4e7fc60f185da016b0f2fc501b8bc6c5f2b1aeef87e2fb09035a4f534cb4",
+      "lines": 5,
+      "clone_compare": "same",
+      "sections": [
+        {
+          "line": 1,
+          "title": "本轮轻量试用题源"
+        }
+      ]
+    },
+    {
+      "path": "evaluation/lightweight-pilot-v2/README.md",
+      "sha256": "f192a1ee9ae06e45e7e3070b84474164bff0b29cf44ca66927ecb007b59bece0",
+      "lines": 7,
+      "clone_compare": "same",
+      "sections": [
+        {
+          "line": 1,
+          "title": "简单/中等轻量正式试用集 v2"
+        }
+      ]
+    },
+    {
+      "path": "models/README.md",
+      "sha256": "d24cce93e959b0b231c3c28909c8ba963f8118beb5a3a3e0039849760297c846",
+      "lines": 3,
+      "clone_compare": "same",
+      "sections": [
+        {
+          "line": 1,
+          "title": "模型位置"
+        }
+      ]
+    }
+  ],
+  "commits": [
+    {
+      "commit": "01ed5d92afd1ebd642b48aa7c2c29ff8869c6c0c",
+      "date": "2026-11-23",
+      "subject": "docs: reconcile development guides and project references",
+      "changed_file_count": 22,
+      "changed_areas": {
+        "AGENTS.md": 1,
+        "DATA_LICENSE.md": 1,
+        "PUBLIC_RELEASE_MANIFEST.json": 1,
+        "README.md": 1,
+        "TRAINING_ARCHITECTURE.md": 1,
+        "assistant_app": 2,
+        "docs": 15
+      }
+    },
+    {
+      "commit": "20e94cc6337416bef8f6e7be6475a9a58ff3fa7e",
+      "date": "2026-11-02",
+      "subject": "ui: collapse knowledge references by default",
+      "changed_file_count": 3,
+      "changed_areas": {
+        "PUBLIC_RELEASE_MANIFEST.json": 1,
+        "assistant_app": 2
+      }
+    },
+    {
+      "commit": "63242f183020ccba22d9699f17161d64a6fd773e",
+      "date": "2026-11-02",
+      "subject": "Preserve the observed factory-photo timeout counterexample",
+      "changed_file_count": 2,
+      "changed_areas": {
+        "PUBLIC_RELEASE_MANIFEST.json": 1,
+        "docs": 1
+      }
+    },
+    {
+      "commit": "b11668bc2a4fef1345ba611ebe9e87b24f028c37",
+      "date": "2026-11-02",
+      "subject": "Include learned knowledge in the development distribution and record deferred document vision work",
+      "changed_file_count": 17,
+      "changed_areas": {
+        "AGENTS.md": 1,
+        "PUBLIC_RELEASE_MANIFEST.json": 1,
+        "README.md": 1,
+        "docs": 5,
+        "knowledge": 8,
+        "scripts": 1
+      }
+    },
+    {
+      "commit": "59186e0e423e012c217223a6d6ee04cea5c9aa4b",
+      "date": "2026-11-02",
+      "subject": "Sync knowledge features and reproducible cloud installer",
+      "changed_file_count": 51,
+      "changed_areas": {
+        ".gitignore": 1,
+        "AGENTS.md": 1,
+        "DATA_LICENSE.md": 1,
+        "PUBLIC_RELEASE_MANIFEST.json": 1,
+        "README.md": 1,
+        "assistant_app": 31,
+        "data": 1,
+        "docs": 7,
+        "install.sh": 1,
+        "scripts": 4,
+        "tests": 2
+      }
+    },
+    {
+      "commit": "48820168670395a230784476ae16b8ae43fa2526",
+      "date": "2026-10-28",
+      "subject": "Add reproducible customer result packaging and verified LoRA startup",
+      "changed_file_count": 17,
+      "changed_areas": {
+        ".gitignore": 1,
+        "AGENTS.md": 1,
+        "PUBLIC_RELEASE_MANIFEST.json": 1,
+        "README.md": 1,
+        "docs": 6,
+        "models": 2,
+        "scripts": 4,
+        "tests": 1
+      }
+    },
+    {
+      "commit": "99fa8f0a1f76235376ddce405e5bc787179af80c",
+      "date": "2026-10-28",
+      "subject": "Align public manifest with official LF-normalized Apache license",
+      "changed_file_count": 1,
+      "changed_areas": {
+        "PUBLIC_RELEASE_MANIFEST.json": 1
+      }
+    },
+    {
+      "commit": "fd4731f5b4f47c609ab3fb6c7fdf62ad9661dc70",
+      "date": "2026-10-28",
+      "subject": "Publish reproducible v6 source and fine-tuned LoRA release manifests",
+      "changed_file_count": 30,
+      "changed_areas": {
+        "AGENTS.md": 1,
+        "DATA_LICENSE.md": 1,
+        "PUBLIC_RELEASE_MANIFEST.json": 1,
+        "README.md": 1,
+        "assistant_app": 7,
+        "docs": 12,
+        "models": 2,
+        "qwen-vl-full-20261026.tar.gz": 1,
+        "qwen-vl-full-20261026.tar.gz.sha256": 1,
+        "scripts": 2,
+        "tests": 1
+      }
+    },
+    {
+      "commit": "1ca3b09ca9d0e8c6dd9a50e092e1d34908c5b033",
+      "date": "2026-10-27",
+      "subject": "Record ongoing evaluation lessons and refresh audited release manifest",
+      "changed_file_count": 2,
+      "changed_areas": {
+        "AGENTS.md": 1,
+        "PUBLIC_RELEASE_MANIFEST.json": 1
+      }
+    },
+    {
+      "commit": "ccd13ca0e9aa4fc3c6572fe19a7e9665c711338b",
+      "date": "2026-10-27",
+      "subject": "Preserve pilot results and cloud model capability lessons",
+      "changed_file_count": 7,
+      "changed_areas": {
+        "docs": 7
+      }
+    },
+    {
+      "commit": "68ee7e14c9e2f329683892a85c562815dc25a610",
+      "date": "2026-10-27",
+      "subject": "Document trial choices and visual model compatibility",
+      "changed_file_count": 1,
+      "changed_areas": {
+        "assistant_app": 1
+      }
+    },
+    {
+      "commit": "d37cb4c39964fefdf7047b3f72e4ca0b9057c811",
+      "date": "2026-10-27",
+      "subject": "Show only cloud backup and paired fine-tuned service groups",
+      "changed_file_count": 1,
+      "changed_areas": {
+        "assistant_app": 1
+      }
+    },
+    {
+      "commit": "56a8887a9760a2136757674fe2941df491ab10e6",
+      "date": "2026-10-27",
+      "subject": "Test hidden base routes without deleting stored weights",
+      "changed_file_count": 1,
+      "changed_areas": {
+        "assistant_app": 1
+      }
+    },
+    {
+      "commit": "225925cbfe0cbc47d70f4ec3c7ae7a7226e0e4c7",
+      "date": "2026-10-27",
+      "subject": "Hide stored base models from the default trial catalog",
+      "changed_file_count": 1,
+      "changed_areas": {
+        "assistant_app": 1
+      }
+    },
+    {
+      "commit": "d20725660d7533acd011cf6b68b170cf27641acf",
+      "date": "2026-10-27",
+      "subject": "fix: verify regex LoRA targets against saved language tensors",
+      "changed_file_count": 18,
+      "changed_areas": {
+        ".gitignore": 1,
+        "AGENTS.md": 1,
+        "PUBLIC_RELEASE_MANIFEST.json": 1,
+        "assistant_app": 2,
+        "docs": 4,
+        "evaluation": 7,
+        "scripts": 2
+      }
+    },
+    {
+      "commit": "1b0741cdd78efb0eb950360da7e44111f6a6e3a4",
+      "date": "2026-10-27",
+      "subject": "Unify shared multimodal policy and preserve fine-tuning diagnostics",
+      "changed_file_count": 26,
+      "changed_areas": {
+        "AGENTS.md": 1,
+        "PUBLIC_RELEASE_MANIFEST.json": 1,
+        "assistant_app": 8,
+        "data": 5,
+        "day1": 7,
+        "docs": 4
+      }
+    },
+    {
+      "commit": "422fdcfdc456ffd0ebc777cc5b499fcda856caaa",
+      "date": "2026-10-27",
+      "subject": "docs: record verified source synchronization and outstanding model acceptance",
+      "changed_file_count": 4,
+      "changed_areas": {
+        "AGENTS.md": 1,
+        "PUBLIC_RELEASE_MANIFEST.json": 1,
+        "docs": 2
+      }
+    },
+    {
+      "commit": "278b3de1ff669cdb12cc5be2ea6526cc87f28f31",
+      "date": "2026-10-27",
+      "subject": "Fix chat EOS diagnostics and publish reproducible training validation tools",
+      "changed_file_count": 79,
+      "changed_areas": {
+        "AGENTS.md": 1,
+        "PUBLIC_RELEASE_MANIFEST.json": 1,
+        "README.md": 1,
+        "assistant_app": 12,
+        "data": 14,
+        "day1": 43,
+        "docs": 6,
+        "scripts": 1
+      }
+    },
+    {
+      "commit": "9540ea1c2a006aa67f6d59f4fc448b4305d99781",
+      "date": "2026-10-26",
+      "subject": "test: publish standalone evaluation kit and SHA256 checksum",
+      "changed_file_count": 2,
+      "changed_areas": {
+        "evaluation": 2
+      }
+    },
+    {
+      "commit": "612b8c118e9747c74c1b5d64356a9632a0ebe810",
+      "date": "2026-10-26",
+      "subject": "docs: add standalone evaluation package download guide",
+      "changed_file_count": 1,
+      "changed_areas": {
+        "evaluation": 1
+      }
+    },
+    {
+      "commit": "3be0ef4a2fcf034bb00696c72d38df7455903825",
+      "date": "2026-10-26",
+      "subject": "Fix Qwen3-VL training dataset compatibility with TRL 1.15",
+      "changed_file_count": 10,
+      "changed_areas": {
+        "AGENTS.md": 1,
+        "PUBLIC_RELEASE_MANIFEST.json": 1,
+        "TRAINING_ARCHITECTURE.md": 1,
+        "day1": 3,
+        "docs": 4
+      }
+    },
+    {
+      "commit": "925399ab8c9914fb5283a01d39532f4a47e71821",
+      "date": "2026-10-26",
+      "subject": "Document clone-ready full vision dataset and verify bundle integrity",
+      "changed_file_count": 13,
+      "changed_areas": {
+        "AGENTS.md": 1,
+        "DATA_LICENSE.md": 1,
+        "PUBLIC_RELEASE_MANIFEST.json": 1,
+        "README.md": 1,
+        "TRAINING_ARCHITECTURE.md": 1,
+        "docs": 6,
+        "qwen-vl-full-20261026.tar.gz.sha256": 1,
+        "scripts": 1
+      }
+    },
+    {
+      "commit": "70aade543bc97faf34c9a677105b05717c6f618e",
+      "date": "2026-10-26",
+      "subject": "Include complete 74-image multimodal training bundle",
+      "changed_file_count": 1,
+      "changed_areas": {
+        "qwen-vl-full-20261026.tar.gz": 1
+      }
+    },
+    {
+      "commit": "80e6425487247e41fe589f5d8718b0977dfd7f2b",
+      "date": "2026-10-26",
+      "subject": "Publish 化妆品喷涂制造工艺AI智能系统 with cloud multimodal workflow",
+      "changed_file_count": 437,
+      "changed_areas": {
+        ".dockerignore": 1,
+        ".env.example": 1,
+        ".gitignore": 1,
+        "AGENTS.md": 1,
+        "DATA_LICENSE.md": 1,
+        "Dockerfile": 1,
+        "LICENSE": 1,
+        "PUBLIC_RELEASE_MANIFEST.json": 1,
+        "README.md": 1,
+        "TRAINING_ARCHITECTURE.md": 1,
+        "alembic.ini": 1,
+        "assistant_app": 53,
+        "\"assistant_app": 2,
+        "data": 24,
+        "day1": 38,
+        "day2": 9,
+        "deploy": 7,
+        "docs": 11,
+        "frontend": 43,
+        "migrations": 14,
+        "models": 3,
+        "pyproject.toml": 1,
+        "quality": 67,
+        "requirements.txt": 1,
+        "schemas": 74,
+        "scripts": 21,
+        "tests": 58
+      }
+    },
+    {
+      "commit": "31d4dcbd178b734c07af690bec95df29dd2b6ad5",
+      "date": "2026-10-26",
+      "subject": "Initial commit",
+      "changed_file_count": 1,
+      "changed_areas": {
+        "README.md": 1
+      }
+    }
+  ],
+  "historical_artifact_references": [
+    {
+      "path": "evaluation/local-only/google-factory-11categories-20261030-v1",
+      "present_in_attached_tree": false,
+      "present_in_git_clone": false,
+      "mentions": [
+        {
+          "path": "AGENTS.md",
+          "line": 27
+        }
+      ]
+    },
+    {
+      "path": "evaluation/local-only/knowledge-factory-20261030-v1/images",
+      "present_in_attached_tree": false,
+      "present_in_git_clone": false,
+      "mentions": [
+        {
+          "path": "docs/FACTORY_IMAGE_CASES.md",
+          "line": 34
+        }
+      ]
+    },
+    {
+      "path": "evaluation/local-only/known-challenges-20261027",
+      "present_in_attached_tree": false,
+      "present_in_git_clone": false,
+      "mentions": [
+        {
+          "path": "docs/LIGHTWEIGHT_PILOT_AND_ROADMAP.md",
+          "line": 23
+        },
+        {
+          "path": "docs/LIGHTWEIGHT_PILOT_AND_ROADMAP.md",
+          "line": 69
+        },
+        {
+          "path": "AGENTS.md",
+          "line": 4215
+        },
+        {
+          "path": "docs/EVALUATION_HANDOFF.md",
+          "line": 13
+        },
+        {
+          "path": "docs/FINE_TUNING_LESSONS.md",
+          "line": 21
+        }
+      ]
+    },
+    {
+      "path": "local_training/error_ledger",
+      "present_in_attached_tree": false,
+      "present_in_git_clone": false,
+      "mentions": [
+        {
+          "path": "AGENTS.md",
+          "line": 41
+        }
+      ]
+    },
+    {
+      "path": "local_training/error_ledger/qwen-light-20261027",
+      "present_in_attached_tree": false,
+      "present_in_git_clone": false,
+      "mentions": [
+        {
+          "path": "docs/LIGHTWEIGHT_PILOT_AND_ROADMAP.md",
+          "line": 70
+        },
+        {
+          "path": "AGENTS.md",
+          "line": 4201
+        },
+        {
+          "path": "docs/EVALUATION_HANDOFF.md",
+          "line": 31
+        },
+        {
+          "path": "docs/FINE_TUNING_LESSONS.md",
+          "line": 88
+        }
+      ]
+    },
+    {
+      "path": "local_training/error_ledger/qwen-light-20261027/errors-pilot-v2.jsonl",
+      "present_in_attached_tree": false,
+      "present_in_git_clone": false,
+      "mentions": [
+        {
+          "path": "docs/LIGHTWEIGHT_PILOT_20261027_RESULT.md",
+          "line": 68
+        }
+      ]
+    },
+    {
+      "path": "local_training/error_ledger/qwen-light-20261028",
+      "present_in_attached_tree": false,
+      "present_in_git_clone": false,
+      "mentions": [
+        {
+          "path": "docs/LIGHTWEIGHT_OPTIMIZATION_20261028.md",
+          "line": 32
+        }
+      ]
+    },
+    {
+      "path": "local_training/error_ledger/qwen-light-20261028/v6-formal-review.jsonl",
+      "present_in_attached_tree": false,
+      "present_in_git_clone": false,
+      "mentions": [
+        {
+          "path": "docs/LIGHTWEIGHT_OPTIMIZATION_20261028.md",
+          "line": 60
+        }
+      ]
+    },
+    {
+      "path": "local_training/qwen-text-app-20261027-v1",
+      "present_in_attached_tree": false,
+      "present_in_git_clone": false,
+      "mentions": [
+        {
+          "path": "AGENTS.md",
+          "line": 4149
+        }
+      ]
+    },
+    {
+      "path": "local_training/qwen-text-app-20261027-v1/train.messages.jsonl",
+      "present_in_attached_tree": false,
+      "present_in_git_clone": false,
+      "mentions": [
+        {
+          "path": "docs/EVALUATION_HANDOFF.md",
+          "line": 102
+        }
+      ]
+    },
+    {
+      "path": "local_training/qwen-text-teaching-20261027-v2",
+      "present_in_attached_tree": false,
+      "present_in_git_clone": false,
+      "mentions": [
+        {
+          "path": "docs/EVALUATION_HANDOFF.md",
+          "line": 91
+        }
+      ]
+    },
+    {
+      "path": "local_training/qwen-vl-20261026",
+      "present_in_attached_tree": false,
+      "present_in_git_clone": false,
+      "mentions": [
+        {
+          "path": "docs/MULTIMODAL_TRAINING.md",
+          "line": 38
+        },
+        {
+          "path": "AGENTS.md",
+          "line": 4066
+        },
+        {
+          "path": "TRAINING_ARCHITECTURE.md",
+          "line": 38
+        }
+      ]
+    },
+    {
+      "path": "local_training/qwen-vl-20261026/metadata.jsonl",
+      "present_in_attached_tree": false,
+      "present_in_git_clone": false,
+      "mentions": [
+        {
+          "path": "docs/CLOUD_QUICKSTART.md",
+          "line": 54
+        },
+        {
+          "path": "docs/CLOUD_QUICKSTART.md",
+          "line": 63
+        },
+        {
+          "path": "docs/CLOUD_QUICKSTART.md",
+          "line": 66
+        },
+        {
+          "path": "docs/CLOUD_QUICKSTART.md",
+          "line": 90
+        },
+        {
+          "path": "evaluation/README.md",
+          "line": 44
+        }
+      ]
+    },
+    {
+      "path": "local_training/qwen-vl-aligned-20261027-v1",
+      "present_in_attached_tree": false,
+      "present_in_git_clone": false,
+      "mentions": [
+        {
+          "path": "AGENTS.md",
+          "line": 4155
+        },
+        {
+          "path": "docs/EVALUATION_HANDOFF.md",
+          "line": 115
+        }
+      ]
+    },
+    {
+      "path": "reports/8b-label-audit-20261027",
+      "present_in_attached_tree": false,
+      "present_in_git_clone": false,
+      "mentions": [
+        {
+          "path": "docs/EVALUATION_HANDOFF.md",
+          "line": 113
+        }
+      ]
+    },
+    {
+      "path": "reports/9b-cause-20261027-v1",
+      "present_in_attached_tree": false,
+      "present_in_git_clone": false,
+      "mentions": [
+        {
+          "path": "AGENTS.md",
+          "line": 4201
+        },
+        {
+          "path": "docs/EVALUATION_HANDOFF.md",
+          "line": 27
+        },
+        {
+          "path": "docs/FINE_TUNING_LESSONS.md",
+          "line": 89
+        }
+      ]
+    },
+    {
+      "path": "reports/9b-cause-20261027-v1/shared-full-operator-stop.json",
+      "present_in_attached_tree": false,
+      "present_in_git_clone": false,
+      "mentions": [
+        {
+          "path": "docs/EVALUATION_HANDOFF.md",
+          "line": 17
+        }
+      ]
+    },
+    {
+      "path": "reports/9b-cause-20261027-v1/v4-full-",
+      "present_in_attached_tree": false,
+      "present_in_git_clone": false,
+      "mentions": [
+        {
+          "path": "docs/EVALUATION_HANDOFF.md",
+          "line": 25
+        }
+      ]
+    },
+    {
+      "path": "reports/9b-cause-20261027-v1/v4-full-content-review.json",
+      "present_in_attached_tree": false,
+      "present_in_git_clone": false,
+      "mentions": [
+        {
+          "path": "AGENTS.md",
+          "line": 4197
+        },
+        {
+          "path": "docs/FINE_TUNING_LESSONS.md",
+          "line": 80
+        }
+      ]
+    },
+    {
+      "path": "reports/adapter-files-20261026",
+      "present_in_attached_tree": false,
+      "present_in_git_clone": false,
+      "mentions": [
+        {
+          "path": "docs/FINETUNED_MODEL_TEST_20261026.md",
+          "line": 46
+        }
+      ]
+    },
+    {
+      "path": "reports/adapter-smoke12-20261026",
+      "present_in_attached_tree": false,
+      "present_in_git_clone": false,
+      "mentions": [
+        {
+          "path": "docs/FINETUNED_MODEL_TEST_20261026.md",
+          "line": 78
+        }
+      ]
+    },
+    {
+      "path": "reports/adapter-smoke2-20261026",
+      "present_in_attached_tree": false,
+      "present_in_git_clone": false,
+      "mentions": [
+        {
+          "path": "docs/FINETUNED_MODEL_TEST_20261026.md",
+          "line": 65
+        }
+      ]
+    },
+    {
+      "path": "reports/aliyun-backup-20261027-v1/cloud-restart-result.json",
+      "present_in_attached_tree": false,
+      "present_in_git_clone": false,
+      "mentions": [
+        {
+          "path": "docs/ALIYUN_BACKUP_20261027.md",
+          "line": 35
+        }
+      ]
+    },
+    {
+      "path": "reports/assistant-20261026",
+      "present_in_attached_tree": false,
+      "present_in_git_clone": false,
+      "mentions": [
+        {
+          "path": "AGENTS.md",
+          "line": 4013
+        },
+        {
+          "path": "assistant_app/README.md",
+          "line": 205
+        }
+      ]
+    },
+    {
+      "path": "reports/assistant-20261026/desktop-natural-final.png",
+      "present_in_attached_tree": false,
+      "present_in_git_clone": false,
+      "mentions": [
+        {
+          "path": "assistant_app/design-qa.md",
+          "line": 9
+        }
+      ]
+    },
+    {
+      "path": "reports/assistant-20261026/reference-app-crop.png",
+      "present_in_attached_tree": false,
+      "present_in_git_clone": false,
+      "mentions": [
+        {
+          "path": "assistant_app/design-qa.md",
+          "line": 8
+        }
+      ]
+    },
+    {
+      "path": "reports/browser-advanced.json",
+      "present_in_attached_tree": false,
+      "present_in_git_clone": false,
+      "mentions": [
+        {
+          "path": "docs/PROJECT_MANUAL.md",
+          "line": 5282
+        },
+        {
+          "path": "docs/PROJECT_MANUAL.md",
+          "line": 5714
+        }
+      ]
+    },
+    {
+      "path": "reports/browser-tests.json",
+      "present_in_attached_tree": false,
+      "present_in_git_clone": false,
+      "mentions": [
+        {
+          "path": "docs/PROJECT_MANUAL.md",
+          "line": 5618
+        },
+        {
+          "path": "docs/PROJECT_MANUAL.md",
+          "line": 5713
+        }
+      ]
+    },
+    {
+      "path": "reports/clean-environment-tests.xml",
+      "present_in_attached_tree": false,
+      "present_in_git_clone": false,
+      "mentions": [
+        {
+          "path": "docs/PROJECT_MANUAL.md",
+          "line": 5711
+        }
+      ]
+    },
+    {
+      "path": "reports/clean-install.json",
+      "present_in_attached_tree": false,
+      "present_in_git_clone": false,
+      "mentions": [
+        {
+          "path": "docs/PROJECT_MANUAL.md",
+          "line": 5739
+        }
+      ]
+    },
+    {
+      "path": "reports/cloud-startup-20261102-v1",
+      "present_in_attached_tree": false,
+      "present_in_git_clone": false,
+      "mentions": [
+        {
+          "path": "AGENTS.md",
+          "line": 5
+        }
+      ]
+    },
+    {
+      "path": "reports/cloud-startup-20261102-v1/private",
+      "present_in_attached_tree": false,
+      "present_in_git_clone": false,
+      "mentions": [
+        {
+          "path": "docs/HEAVYWEIGHT_DOCUMENT_VISION_BACKLOG_20261102.md",
+          "line": 21
+        }
+      ]
+    },
+    {
+      "path": "reports/cloud-supervision-audit-20261026",
+      "present_in_attached_tree": false,
+      "present_in_git_clone": false,
+      "mentions": [
+        {
+          "path": "AGENTS.md",
+          "line": 4161
+        },
+        {
+          "path": "docs/EVALUATION_HANDOFF.md",
+          "line": 133
+        }
+      ]
+    },
+    {
+      "path": "reports/cloud-supervision-audit-20261026/cloud-cleanup-result.png",
+      "present_in_attached_tree": false,
+      "present_in_git_clone": false,
+      "mentions": [
+        {
+          "path": "AGENTS.md",
+          "line": 4159
+        },
+        {
+          "path": "docs/EVALUATION_HANDOFF.md",
+          "line": 129
+        }
+      ]
+    },
+    {
+      "path": "reports/compare-analysis-20261026-qsv3bfu7",
+      "present_in_attached_tree": false,
+      "present_in_git_clone": false,
+      "mentions": [
+        {
+          "path": "AGENTS.md",
+          "line": 4171
+        },
+        {
+          "path": "docs/EVALUATION_HANDOFF.md",
+          "line": 145
+        }
+      ]
+    },
+    {
+      "path": "reports/customer-result-delivery-20261028-v1",
+      "present_in_attached_tree": false,
+      "present_in_git_clone": false,
+      "mentions": [
+        {
+          "path": "AGENTS.md",
+          "line": 35
+        }
+      ]
+    },
+    {
+      "path": "reports/customer-simulation-20261028-v1/SUMMARY.md",
+      "present_in_attached_tree": false,
+      "present_in_git_clone": false,
+      "mentions": [
+        {
+          "path": "docs/FINE_TUNING_LESSONS.md",
+          "line": 97
+        }
+      ]
+    },
+    {
+      "path": "reports/evaluation-kit-20261026.tar.gz",
+      "present_in_attached_tree": false,
+      "present_in_git_clone": false,
+      "mentions": [
+        {
+          "path": "AGENTS.md",
+          "line": 4127
+        },
+        {
+          "path": "docs/EVALUATION_HANDOFF.md",
+          "line": 224
+        }
+      ]
+    },
+    {
+      "path": "reports/evaluation-publish-20261026-zUdzmZ",
+      "present_in_attached_tree": false,
+      "present_in_git_clone": false,
+      "mentions": [
+        {
+          "path": "AGENTS.md",
+          "line": 4135
+        },
+        {
+          "path": "docs/EVALUATION_HANDOFF.md",
+          "line": 123
+        }
+      ]
+    },
+    {
+      "path": "reports/final-risk-checks.xml",
+      "present_in_attached_tree": false,
+      "present_in_git_clone": false,
+      "mentions": [
+        {
+          "path": "docs/PROJECT_MANUAL.md",
+          "line": 5712
+        }
+      ]
+    },
+    {
+      "path": "reports/free-knowledge-access-20261030-v1",
+      "present_in_attached_tree": false,
+      "present_in_git_clone": false,
+      "mentions": [
+        {
+          "path": "AGENTS.md",
+          "line": 29
+        }
+      ]
+    },
+    {
+      "path": "reports/heavyweight-image-backlog-20261102-v1/private",
+      "present_in_attached_tree": false,
+      "present_in_git_clone": false,
+      "mentions": [
+        {
+          "path": "docs/HEAVYWEIGHT_DOCUMENT_VISION_BACKLOG_20261102.md",
+          "line": 21
+        }
+      ]
+    },
+    {
+      "path": "reports/industrial-hardening-20261026-150900",
+      "present_in_attached_tree": false,
+      "present_in_git_clone": false,
+      "mentions": [
+        {
+          "path": "AGENTS.md",
+          "line": 4023
+        },
+        {
+          "path": "assistant_app/README.md",
+          "line": 151
+        }
+      ]
+    },
+    {
+      "path": "reports/industrial-hardening-20261026-150900/00_",
+      "present_in_attached_tree": false,
+      "present_in_git_clone": false,
+      "mentions": [
+        {
+          "path": "AGENTS.md",
+          "line": 4028
+        }
+      ]
+    },
+    {
+      "path": "reports/knowledge-1100-learning-20261031-v1/SUMMARY.md",
+      "present_in_attached_tree": false,
+      "present_in_git_clone": false,
+      "mentions": [
+        {
+          "path": "AGENTS.md",
+          "line": 15
+        },
+        {
+          "path": "AGENTS.md",
+          "line": 23
+        },
+        {
+          "path": "docs/KNOWLEDGE_BASE.md",
+          "line": 5
+        }
+      ]
+    },
+    {
+      "path": "reports/knowledge-1100-learning-20261031-v1/WORK_LOG.txt",
+      "present_in_attached_tree": false,
+      "present_in_git_clone": false,
+      "mentions": [
+        {
+          "path": "AGENTS.md",
+          "line": 25
+        },
+        {
+          "path": "AGENTS.md",
+          "line": 27
+        }
+      ]
+    },
+    {
+      "path": "reports/knowledge-1100-learning-20261031-v1/assistant-code-final-regression-v11.log",
+      "present_in_attached_tree": false,
+      "present_in_git_clone": false,
+      "mentions": [
+        {
+          "path": "AGENTS.md",
+          "line": 17
+        }
+      ]
+    },
+    {
+      "path": "reports/knowledge-1100-learning-20261031-v1/private/resume-01/account-probe.json",
+      "present_in_attached_tree": false,
+      "present_in_git_clone": false,
+      "mentions": [
+        {
+          "path": "AGENTS.md",
+          "line": 21
+        }
+      ]
+    },
+    {
+      "path": "reports/knowledge-factory-validation-20261030-v1",
+      "present_in_attached_tree": false,
+      "present_in_git_clone": false,
+      "mentions": [
+        {
+          "path": "docs/FACTORY_IMAGE_CASES.md",
+          "line": 46
+        },
+        {
+          "path": "AGENTS.md",
+          "line": 33
+        }
+      ]
+    },
+    {
+      "path": "reports/knowledge-factory-validation-20261030-v1/SUMMARY.md",
+      "present_in_attached_tree": false,
+      "present_in_git_clone": false,
+      "mentions": [
+        {
+          "path": "AGENTS.md",
+          "line": 31
+        }
+      ]
+    },
+    {
+      "path": "reports/knowledge-gitee-release-20261031-v1",
+      "present_in_attached_tree": false,
+      "present_in_git_clone": false,
+      "mentions": [
+        {
+          "path": "AGENTS.md",
+          "line": 13
+        }
+      ]
+    },
+    {
+      "path": "reports/knowledge-gitee-release-20261031-v1/SUMMARY.md",
+      "present_in_attached_tree": false,
+      "present_in_git_clone": false,
+      "mentions": [
+        {
+          "path": "AGENTS.md",
+          "line": 9
+        }
+      ]
+    },
+    {
+      "path": "reports/knowledge-image-exclusion-20261102-v1",
+      "present_in_attached_tree": false,
+      "present_in_git_clone": false,
+      "mentions": [
+        {
+          "path": "AGENTS.md",
+          "line": 5
+        }
+      ]
+    },
+    {
+      "path": "reports/knowledge-implementation-20261030-v1",
+      "present_in_attached_tree": false,
+      "present_in_git_clone": false,
+      "mentions": [
+        {
+          "path": "docs/KNOWLEDGE_BASE.md",
+          "line": 174
+        }
+      ]
+    },
+    {
+      "path": "reports/lightweight-pilot-acceptance-20261027-v2",
+      "present_in_attached_tree": false,
+      "present_in_git_clone": false,
+      "mentions": [
+        {
+          "path": "docs/LIGHTWEIGHT_PILOT_20261027_RESULT.md",
+          "line": 66
+        }
+      ]
+    },
+    {
+      "path": "reports/lightweight-pilot-acceptance-20261027-v2/formal",
+      "present_in_attached_tree": false,
+      "present_in_git_clone": false,
+      "mentions": [
+        {
+          "path": "AGENTS.md",
+          "line": 4209
+        },
+        {
+          "path": "docs/EVALUATION_HANDOFF.md",
+          "line": 15
+        }
+      ]
+    },
+    {
+      "path": "reports/lightweight-pilot-acceptance-20261027-v2/formal/content-review.json",
+      "present_in_attached_tree": false,
+      "present_in_git_clone": false,
+      "mentions": [
+        {
+          "path": "docs/EVALUATION_HANDOFF.md",
+          "line": 7
+        }
+      ]
+    },
+    {
+      "path": "reports/local-model-switch-20261026-135031",
+      "present_in_attached_tree": false,
+      "present_in_git_clone": false,
+      "mentions": [
+        {
+          "path": "AGENTS.md",
+          "line": 465
+        },
+        {
+          "path": "AGENTS.md",
+          "line": 522
+        }
+      ]
+    },
+    {
+      "path": "reports/local-startup-upgrade.json",
+      "present_in_attached_tree": false,
+      "present_in_git_clone": false,
+      "mentions": [
+        {
+          "path": "docs/PROJECT_MANUAL.md",
+          "line": 5456
+        },
+        {
+          "path": "docs/PROJECT_MANUAL.md",
+          "line": 5676
+        },
+        {
+          "path": "docs/PROJECT_MANUAL.md",
+          "line": 5717
+        },
+        {
+          "path": "docs/PROJECT_MANUAL.md",
+          "line": 5918
+        }
+      ]
+    },
+    {
+      "path": "reports/local_training/weights",
+      "present_in_attached_tree": false,
+      "present_in_git_clone": false,
+      "mentions": [
+        {
+          "path": "AGENTS.md",
+          "line": 4183
+        },
+        {
+          "path": "docs/EVALUATION_HANDOFF.md",
+          "line": 43
+        }
+      ]
+    },
+    {
+      "path": "reports/model-setup-20261023/pytest.log",
+      "present_in_attached_tree": false,
+      "present_in_git_clone": false,
+      "mentions": [
+        {
+          "path": "docs/PROJECT_MANUAL.md",
+          "line": 209
+        }
+      ]
+    },
+    {
+      "path": "reports/multisite-validation.json",
+      "present_in_attached_tree": false,
+      "present_in_git_clone": false,
+      "mentions": [
+        {
+          "path": "docs/PROJECT_MANUAL.md",
+          "line": 5718
+        },
+        {
+          "path": "docs/PROJECT_MANUAL.md",
+          "line": 5888
+        }
+      ]
+    },
+    {
+      "path": "reports/new-live-model-check",
+      "present_in_attached_tree": false,
+      "present_in_git_clone": false,
+      "mentions": [
+        {
+          "path": "docs/PROJECT_MANUAL.md",
+          "line": 234
+        }
+      ]
+    },
+    {
+      "path": "reports/new-model-browser",
+      "present_in_attached_tree": false,
+      "present_in_git_clone": false,
+      "mentions": [
+        {
+          "path": "docs/PROJECT_MANUAL.md",
+          "line": 236
+        }
+      ]
+    },
+    {
+      "path": "reports/new-model-regression",
+      "present_in_attached_tree": false,
+      "present_in_git_clone": false,
+      "mentions": [
+        {
+          "path": "docs/PROJECT_MANUAL.md",
+          "line": 233
+        }
+      ]
+    },
+    {
+      "path": "reports/open-source-release-20261028-v1",
+      "present_in_attached_tree": false,
+      "present_in_git_clone": false,
+      "mentions": [
+        {
+          "path": "AGENTS.md",
+          "line": 49
+        }
+      ]
+    },
+    {
+      "path": "reports/performance.json",
+      "present_in_attached_tree": false,
+      "present_in_git_clone": false,
+      "mentions": [
+        {
+          "path": "docs/PROJECT_MANUAL.md",
+          "line": 5747
+        }
+      ]
+    },
+    {
+      "path": "reports/pilot-opt-20261028-v1",
+      "present_in_attached_tree": false,
+      "present_in_git_clone": false,
+      "mentions": [
+        {
+          "path": "docs/LIGHTWEIGHT_OPTIMIZATION_20261028.md",
+          "line": 32
+        }
+      ]
+    },
+    {
+      "path": "reports/pilot-opt-20261028-v1/SUMMARY.md",
+      "present_in_attached_tree": false,
+      "present_in_git_clone": false,
+      "mentions": [
+        {
+          "path": "AGENTS.md",
+          "line": 45
+        }
+      ]
+    },
+    {
+      "path": "reports/pilot-opt-20261028-v1/before",
+      "present_in_attached_tree": false,
+      "present_in_git_clone": false,
+      "mentions": [
+        {
+          "path": "docs/LIGHTWEIGHT_OPTIMIZATION_20261028.md",
+          "line": 36
+        }
+      ]
+    },
+    {
+      "path": "reports/pilot-opt-20261028-v1/formal-v6/content-review.json",
+      "present_in_attached_tree": false,
+      "present_in_git_clone": false,
+      "mentions": [
+        {
+          "path": "docs/LIGHTWEIGHT_OPTIMIZATION_20261028.md",
+          "line": 52
+        }
+      ]
+    },
+    {
+      "path": "reports/postgres-environment.json",
+      "present_in_attached_tree": false,
+      "present_in_git_clone": false,
+      "mentions": [
+        {
+          "path": "docs/PROJECT_MANUAL.md",
+          "line": 5719
+        }
+      ]
+    },
+    {
+      "path": "reports/public-release-20261026",
+      "present_in_attached_tree": false,
+      "present_in_git_clone": false,
+      "mentions": [
+        {
+          "path": "AGENTS.md",
+          "line": 4097
+        }
+      ]
+    },
+    {
+      "path": "reports/public-release-20261026/qwen-vl-full-20261026.tar.gz",
+      "present_in_attached_tree": false,
+      "present_in_git_clone": false,
+      "mentions": [
+        {
+          "path": "AGENTS.md",
+          "line": 4106
+        }
+      ]
+    },
+    {
+      "path": "reports/python-audit.json",
+      "present_in_attached_tree": false,
+      "present_in_git_clone": false,
+      "mentions": [
+        {
+          "path": "docs/PROJECT_MANUAL.md",
+          "line": 5721
+        }
+      ]
+    },
+    {
+      "path": "reports/python-tests.xml",
+      "present_in_attached_tree": false,
+      "present_in_git_clone": false,
+      "mentions": [
+        {
+          "path": "docs/PROJECT_MANUAL.md",
+          "line": 5710
+        }
+      ]
+    },
+    {
+      "path": "reports/quality-delivery-rb8lrss3/performance.json",
+      "present_in_attached_tree": false,
+      "present_in_git_clone": false,
+      "mentions": [
+        {
+          "path": "docs/PROJECT_MANUAL.md",
+          "line": 5350
+        }
+      ]
+    },
+    {
+      "path": "reports/quality-delivery-rb8lrss3/ui-audit.json",
+      "present_in_attached_tree": false,
+      "present_in_git_clone": false,
+      "mentions": [
+        {
+          "path": "docs/PROJECT_MANUAL.md",
+          "line": 4793
+        }
+      ]
+    },
+    {
+      "path": "reports/quality-enterprise-uo5kpima",
+      "present_in_attached_tree": false,
+      "present_in_git_clone": false,
+      "mentions": [
+        {
+          "path": "docs/PROJECT_MANUAL.md",
+          "line": 79
+        }
+      ]
+    },
+    {
+      "path": "reports/quality-enterprise-uo5kpima/backup-recovery.log",
+      "present_in_attached_tree": false,
+      "present_in_git_clone": false,
+      "mentions": [
+        {
+          "path": "docs/PROJECT_MANUAL.md",
+          "line": 1928
+        }
+      ]
+    },
+    {
+      "path": "reports/quality-enterprise-uo5kpima/baseline-pytest.log",
+      "present_in_attached_tree": false,
+      "present_in_git_clone": false,
+      "mentions": [
+        {
+          "path": "docs/PROJECT_MANUAL.md",
+          "line": 1920
+        }
+      ]
+    },
+    {
+      "path": "reports/quality-enterprise-uo5kpima/documentation-check.json",
+      "present_in_attached_tree": false,
+      "present_in_git_clone": false,
+      "mentions": [
+        {
+          "path": "docs/PROJECT_MANUAL.md",
+          "line": 1936
+        }
+      ]
+    },
+    {
+      "path": "reports/quality-enterprise-uo5kpima/frontend-build-identity.json",
+      "present_in_attached_tree": false,
+      "present_in_git_clone": false,
+      "mentions": [
+        {
+          "path": "docs/PROJECT_MANUAL.md",
+          "line": 1924
+        }
+      ]
+    },
+    {
+      "path": "reports/quality-enterprise-uo5kpima/historical-upgrade-rls.log",
+      "present_in_attached_tree": false,
+      "present_in_git_clone": false,
+      "mentions": [
+        {
+          "path": "docs/PROJECT_MANUAL.md",
+          "line": 1928
+        }
+      ]
+    },
+    {
+      "path": "reports/quality-enterprise-uo5kpima/multisite-current.json",
+      "present_in_attached_tree": false,
+      "present_in_git_clone": false,
+      "mentions": [
+        {
+          "path": "docs/PROJECT_MANUAL.md",
+          "line": 1929
+        }
+      ]
+    },
+    {
+      "path": "reports/quality-enterprise-uo5kpima/offline-release-validation.log",
+      "present_in_attached_tree": false,
+      "present_in_git_clone": false,
+      "mentions": [
+        {
+          "path": "docs/PROJECT_MANUAL.md",
+          "line": 1922
+        }
+      ]
+    },
+    {
+      "path": "reports/quality-enterprise-uo5kpima/offline-release-validation.xml",
+      "present_in_attached_tree": false,
+      "present_in_git_clone": false,
+      "mentions": [
+        {
+          "path": "docs/PROJECT_MANUAL.md",
+          "line": 1922
+        }
+      ]
+    },
+    {
+      "path": "reports/quality-enterprise-uo5kpima/performance-current.json",
+      "present_in_attached_tree": false,
+      "present_in_git_clone": false,
+      "mentions": [
+        {
+          "path": "docs/PROJECT_MANUAL.md",
+          "line": 1930
+        }
+      ]
+    },
+    {
+      "path": "reports/quality-enterprise-uo5kpima/reference-protocol.log",
+      "present_in_attached_tree": false,
+      "present_in_git_clone": false,
+      "mentions": [
+        {
+          "path": "docs/PROJECT_MANUAL.md",
+          "line": 1927
+        }
+      ]
+    },
+    {
+      "path": "reports/quality-enterprise-uo5kpima/release-validation.log",
+      "present_in_attached_tree": false,
+      "present_in_git_clone": false,
+      "mentions": [
+        {
+          "path": "docs/PROJECT_MANUAL.md",
+          "line": 1921
+        }
+      ]
+    },
+    {
+      "path": "reports/quality-enterprise-uo5kpima/release-validation.xml",
+      "present_in_attached_tree": false,
+      "present_in_git_clone": false,
+      "mentions": [
+        {
+          "path": "docs/PROJECT_MANUAL.md",
+          "line": 1921
+        }
+      ]
+    },
+    {
+      "path": "reports/quality-enterprise-uo5kpima/requirement-matrix.json",
+      "present_in_attached_tree": false,
+      "present_in_git_clone": false,
+      "mentions": [
+        {
+          "path": "docs/PROJECT_MANUAL.md",
+          "line": 1936
+        }
+      ]
+    },
+    {
+      "path": "reports/quality-enterprise-uo5kpima/run-summary.json",
+      "present_in_attached_tree": false,
+      "present_in_git_clone": false,
+      "mentions": [
+        {
+          "path": "docs/PROJECT_MANUAL.md",
+          "line": 1925
+        }
+      ]
+    },
+    {
+      "path": "reports/quality-enterprise-uo5kpima/source-changes.json",
+      "present_in_attached_tree": false,
+      "present_in_git_clone": false,
+      "mentions": [
+        {
+          "path": "docs/PROJECT_MANUAL.md",
+          "line": 1936
+        }
+      ]
+    },
+    {
+      "path": "reports/quality-enterprise-uo5kpima/source-changes.patch",
+      "present_in_attached_tree": false,
+      "present_in_git_clone": false,
+      "mentions": [
+        {
+          "path": "docs/PROJECT_MANUAL.md",
+          "line": 1936
+        }
+      ]
+    },
+    {
+      "path": "reports/quality-experience-trtyy02s",
+      "present_in_attached_tree": false,
+      "present_in_git_clone": false,
+      "mentions": [
+        {
+          "path": "docs/PROJECT_MANUAL.md",
+          "line": 5199
+        }
+      ]
+    },
+    {
+      "path": "reports/quality-experience-trtyy02s/documentation-check.json",
+      "present_in_attached_tree": false,
+      "present_in_git_clone": false,
+      "mentions": [
+        {
+          "path": "docs/PROJECT_MANUAL.md",
+          "line": 5648
+        }
+      ]
+    },
+    {
+      "path": "reports/quality-experience-trtyy02s/documentation-followup-20261022.json",
+      "present_in_attached_tree": false,
+      "present_in_git_clone": false,
+      "mentions": [
+        {
+          "path": "docs/PROJECT_MANUAL.md",
+          "line": 5650
+        }
+      ]
+    },
+    {
+      "path": "reports/quality-experience-trtyy02s/requirement-matrix.json",
+      "present_in_attached_tree": false,
+      "present_in_git_clone": false,
+      "mentions": [
+        {
+          "path": "docs/PROJECT_MANUAL.md",
+          "line": 2364
+        }
+      ]
+    },
+    {
+      "path": "reports/quality-experience-trtyy02s/run-summary.json",
+      "present_in_attached_tree": false,
+      "present_in_git_clone": false,
+      "mentions": [
+        {
+          "path": "docs/PROJECT_MANUAL.md",
+          "line": 2006
+        },
+        {
+          "path": "docs/PROJECT_MANUAL.md",
+          "line": 5554
+        }
+      ]
+    },
+    {
+      "path": "reports/quality-model-upgrade-2sxryr24",
+      "present_in_attached_tree": false,
+      "present_in_git_clone": false,
+      "mentions": [
+        {
+          "path": "docs/PROJECT_MANUAL.md",
+          "line": 75
+        },
+        {
+          "path": "docs/PROJECT_MANUAL.md",
+          "line": 79
+        }
+      ]
+    },
+    {
+      "path": "reports/quality-model-upgrade-2sxryr24/browser-advanced/result.json",
+      "present_in_attached_tree": false,
+      "present_in_git_clone": false,
+      "mentions": [
+        {
+          "path": "docs/PROJECT_MANUAL.md",
+          "line": 1889
+        }
+      ]
+    },
+    {
+      "path": "reports/quality-model-upgrade-2sxryr24/browser-full/run.json",
+      "present_in_attached_tree": false,
+      "present_in_git_clone": false,
+      "mentions": [
+        {
+          "path": "docs/PROJECT_MANUAL.md",
+          "line": 1889
+        }
+      ]
+    },
+    {
+      "path": "reports/quality-model-upgrade-2sxryr24/browser-model-live/model/model-assistance.png",
+      "present_in_attached_tree": false,
+      "present_in_git_clone": false,
+      "mentions": [
+        {
+          "path": "docs/PROJECT_MANUAL.md",
+          "line": 220
+        }
+      ]
+    },
+    {
+      "path": "reports/quality-model-upgrade-2sxryr24/browser-model-live/model/model-closed.png",
+      "present_in_attached_tree": false,
+      "present_in_git_clone": false,
+      "mentions": [
+        {
+          "path": "docs/PROJECT_MANUAL.md",
+          "line": 220
+        }
+      ]
+    },
+    {
+      "path": "reports/quality-model-upgrade-2sxryr24/browser-model-live/model/result.json",
+      "present_in_attached_tree": false,
+      "present_in_git_clone": false,
+      "mentions": [
+        {
+          "path": "docs/PROJECT_MANUAL.md",
+          "line": 228
+        },
+        {
+          "path": "docs/PROJECT_MANUAL.md",
+          "line": 1888
+        }
+      ]
+    },
+    {
+      "path": "reports/quality-model-upgrade-2sxryr24/browser-model-reference-verified/model/result.json",
+      "present_in_attached_tree": false,
+      "present_in_git_clone": false,
+      "mentions": [
+        {
+          "path": "docs/PROJECT_MANUAL.md",
+          "line": 228
+        }
+      ]
+    },
+    {
+      "path": "reports/quality-model-upgrade-2sxryr24/browser-multisite/multisite.json",
+      "present_in_attached_tree": false,
+      "present_in_git_clone": false,
+      "mentions": [
+        {
+          "path": "docs/PROJECT_MANUAL.md",
+          "line": 1890
+        }
+      ]
+    },
+    {
+      "path": "reports/quality-model-upgrade-2sxryr24/browser-multisite/result.json",
+      "present_in_attached_tree": false,
+      "present_in_git_clone": false,
+      "mentions": [
+        {
+          "path": "docs/PROJECT_MANUAL.md",
+          "line": 1889
+        }
+      ]
+    },
+    {
+      "path": "reports/quality-model-upgrade-2sxryr24/documentation-check.json",
+      "present_in_attached_tree": false,
+      "present_in_git_clone": false,
+      "mentions": [
+        {
+          "path": "docs/PROJECT_MANUAL.md",
+          "line": 1892
+        }
+      ]
+    },
+    {
+      "path": "reports/quality-model-upgrade-2sxryr24/live-workflows-bounded/result.json",
+      "present_in_attached_tree": false,
+      "present_in_git_clone": false,
+      "mentions": [
+        {
+          "path": "docs/PROJECT_MANUAL.md",
+          "line": 228
+        },
+        {
+          "path": "docs/PROJECT_MANUAL.md",
+          "line": 1888
+        }
+      ]
+    },
+    {
+      "path": "reports/quality-model-upgrade-2sxryr24/live-workflows/result.json",
+      "present_in_attached_tree": false,
+      "present_in_git_clone": false,
+      "mentions": [
+        {
+          "path": "docs/PROJECT_MANUAL.md",
+          "line": 228
+        }
+      ]
+    },
+    {
+      "path": "reports/quality-model-upgrade-2sxryr24/offline-frontend-install.log",
+      "present_in_attached_tree": false,
+      "present_in_git_clone": false,
+      "mentions": [
+        {
+          "path": "docs/PROJECT_MANUAL.md",
+          "line": 1891
+        }
+      ]
+    },
+    {
+      "path": "reports/quality-model-upgrade-2sxryr24/offline-full-final/pytest.log",
+      "present_in_attached_tree": false,
+      "present_in_git_clone": false,
+      "mentions": [
+        {
+          "path": "docs/PROJECT_MANUAL.md",
+          "line": 1886
+        }
+      ]
+    },
+    {
+      "path": "reports/quality-model-upgrade-2sxryr24/offline-full-final/pytest.xml",
+      "present_in_attached_tree": false,
+      "present_in_git_clone": false,
+      "mentions": [
+        {
+          "path": "docs/PROJECT_MANUAL.md",
+          "line": 1886
+        }
+      ]
+    },
+    {
+      "path": "reports/quality-model-upgrade-2sxryr24/offline-python-install.log",
+      "present_in_attached_tree": false,
+      "present_in_git_clone": false,
+      "mentions": [
+        {
+          "path": "docs/PROJECT_MANUAL.md",
+          "line": 1891
+        }
+      ]
+    },
+    {
+      "path": "reports/quality-model-upgrade-2sxryr24/offline-typescript.log",
+      "present_in_attached_tree": false,
+      "present_in_git_clone": false,
+      "mentions": [
+        {
+          "path": "docs/PROJECT_MANUAL.md",
+          "line": 1891
+        }
+      ]
+    },
+    {
+      "path": "reports/quality-model-upgrade-2sxryr24/offline-vite.log",
+      "present_in_attached_tree": false,
+      "present_in_git_clone": false,
+      "mentions": [
+        {
+          "path": "docs/PROJECT_MANUAL.md",
+          "line": 1891
+        }
+      ]
+    },
+    {
+      "path": "reports/quality-model-upgrade-2sxryr24/requirement-matrix.json",
+      "present_in_attached_tree": false,
+      "present_in_git_clone": false,
+      "mentions": [
+        {
+          "path": "docs/PROJECT_MANUAL.md",
+          "line": 1892
+        }
+      ]
+    },
+    {
+      "path": "reports/quality-model-upgrade-2sxryr24/run-summary.json",
+      "present_in_attached_tree": false,
+      "present_in_git_clone": false,
+      "mentions": [
+        {
+          "path": "docs/PROJECT_MANUAL.md",
+          "line": 1892
+        }
+      ]
+    },
+    {
+      "path": "reports/quality-model-upgrade-2sxryr24/source-changes.json",
+      "present_in_attached_tree": false,
+      "present_in_git_clone": false,
+      "mentions": [
+        {
+          "path": "docs/PROJECT_MANUAL.md",
+          "line": 1892
+        }
+      ]
+    },
+    {
+      "path": "reports/quality-model-upgrade-2sxryr24/test-coverage.json",
+      "present_in_attached_tree": false,
+      "present_in_git_clone": false,
+      "mentions": [
+        {
+          "path": "docs/PROJECT_MANUAL.md",
+          "line": 1886
+        }
+      ]
+    },
+    {
+      "path": "reports/quality-reaudit-2pht01ct",
+      "present_in_attached_tree": false,
+      "present_in_git_clone": false,
+      "mentions": [
+        {
+          "path": "docs/PROJECT_MANUAL.md",
+          "line": 79
+        }
+      ]
+    },
+    {
+      "path": "reports/quality-reaudit-2pht01ct/browser-advanced/result.json",
+      "present_in_attached_tree": false,
+      "present_in_git_clone": false,
+      "mentions": [
+        {
+          "path": "docs/PROJECT_MANUAL.md",
+          "line": 1904
+        }
+      ]
+    },
+    {
+      "path": "reports/quality-reaudit-2pht01ct/browser-first",
+      "present_in_attached_tree": false,
+      "present_in_git_clone": false,
+      "mentions": [
+        {
+          "path": "docs/PROJECT_MANUAL.md",
+          "line": 1904
+        }
+      ]
+    },
+    {
+      "path": "reports/quality-reaudit-2pht01ct/browser-multisite/multisite.json",
+      "present_in_attached_tree": false,
+      "present_in_git_clone": false,
+      "mentions": [
+        {
+          "path": "docs/PROJECT_MANUAL.md",
+          "line": 1905
+        }
+      ]
+    },
+    {
+      "path": "reports/quality-reaudit-2pht01ct/browser-multisite/result.json",
+      "present_in_attached_tree": false,
+      "present_in_git_clone": false,
+      "mentions": [
+        {
+          "path": "docs/PROJECT_MANUAL.md",
+          "line": 1904
+        }
+      ]
+    },
+    {
+      "path": "reports/quality-reaudit-2pht01ct/browser-reaudit-evidence/reaudit/result.json",
+      "present_in_attached_tree": false,
+      "present_in_git_clone": false,
+      "mentions": [
+        {
+          "path": "docs/PROJECT_MANUAL.md",
+          "line": 1904
+        }
+      ]
+    },
+    {
+      "path": "reports/quality-reaudit-2pht01ct/documentation-check.json",
+      "present_in_attached_tree": false,
+      "present_in_git_clone": false,
+      "mentions": [
+        {
+          "path": "docs/PROJECT_MANUAL.md",
+          "line": 1907
+        }
+      ]
+    },
+    {
+      "path": "reports/quality-reaudit-2pht01ct/frontend-build-identity.json",
+      "present_in_attached_tree": false,
+      "present_in_git_clone": false,
+      "mentions": [
+        {
+          "path": "docs/PROJECT_MANUAL.md",
+          "line": 1906
+        }
+      ]
+    },
+    {
+      "path": "reports/quality-reaudit-2pht01ct/full-regression/artifacts/postgres-integration0-environment.json",
+      "present_in_attached_tree": false,
+      "present_in_git_clone": false,
+      "mentions": [
+        {
+          "path": "docs/PROJECT_MANUAL.md",
+          "line": 1902
+        }
+      ]
+    },
+    {
+      "path": "reports/quality-reaudit-2pht01ct/full-regression/pytest.log",
+      "present_in_attached_tree": false,
+      "present_in_git_clone": false,
+      "mentions": [
+        {
+          "path": "docs/PROJECT_MANUAL.md",
+          "line": 1898
+        }
+      ]
+    },
+    {
+      "path": "reports/quality-reaudit-2pht01ct/full-regression/pytest.xml",
+      "present_in_attached_tree": false,
+      "present_in_git_clone": false,
+      "mentions": [
+        {
+          "path": "docs/PROJECT_MANUAL.md",
+          "line": 1898
+        }
+      ]
+    },
+    {
+      "path": "reports/quality-reaudit-2pht01ct/offline-frontend-install.log",
+      "present_in_attached_tree": false,
+      "present_in_git_clone": false,
+      "mentions": [
+        {
+          "path": "docs/PROJECT_MANUAL.md",
+          "line": 1900
+        }
+      ]
+    },
+    {
+      "path": "reports/quality-reaudit-2pht01ct/offline-python-install.log",
+      "present_in_attached_tree": false,
+      "present_in_git_clone": false,
+      "mentions": [
+        {
+          "path": "docs/PROJECT_MANUAL.md",
+          "line": 1899
+        }
+      ]
+    },
+    {
+      "path": "reports/quality-reaudit-2pht01ct/offline-regression/pytest.log",
+      "present_in_attached_tree": false,
+      "present_in_git_clone": false,
+      "mentions": [
+        {
+          "path": "docs/PROJECT_MANUAL.md",
+          "line": 1899
+        }
+      ]
+    },
+    {
+      "path": "reports/quality-reaudit-2pht01ct/offline-vite.log",
+      "present_in_attached_tree": false,
+      "present_in_git_clone": false,
+      "mentions": [
+        {
+          "path": "docs/PROJECT_MANUAL.md",
+          "line": 1900
+        }
+      ]
+    },
+    {
+      "path": "reports/quality-reaudit-2pht01ct/requirement-matrix.json",
+      "present_in_attached_tree": false,
+      "present_in_git_clone": false,
+      "mentions": [
+        {
+          "path": "docs/PROJECT_MANUAL.md",
+          "line": 1910
+        }
+      ]
+    },
+    {
+      "path": "reports/quality-reaudit-2pht01ct/ruff-final.log",
+      "present_in_attached_tree": false,
+      "present_in_git_clone": false,
+      "mentions": [
+        {
+          "path": "docs/PROJECT_MANUAL.md",
+          "line": 1906
+        }
+      ]
+    },
+    {
+      "path": "reports/quality-reaudit-2pht01ct/run-summary.json",
+      "present_in_attached_tree": false,
+      "present_in_git_clone": false,
+      "mentions": [
+        {
+          "path": "docs/PROJECT_MANUAL.md",
+          "line": 1910
+        }
+      ]
+    },
+    {
+      "path": "reports/quality-reaudit-2pht01ct/sdk-first/pytest.log",
+      "present_in_attached_tree": false,
+      "present_in_git_clone": false,
+      "mentions": [
+        {
+          "path": "docs/PROJECT_MANUAL.md",
+          "line": 1903
+        }
+      ]
+    },
+    {
+      "path": "reports/quality-reaudit-2pht01ct/source-changes.json",
+      "present_in_attached_tree": false,
+      "present_in_git_clone": false,
+      "mentions": [
+        {
+          "path": "docs/PROJECT_MANUAL.md",
+          "line": 1910
+        }
+      ]
+    },
+    {
+      "path": "reports/quality-reaudit-2pht01ct/source-changes.patch",
+      "present_in_attached_tree": false,
+      "present_in_git_clone": false,
+      "mentions": [
+        {
+          "path": "docs/PROJECT_MANUAL.md",
+          "line": 1910
+        }
+      ]
+    },
+    {
+      "path": "reports/quality-reaudit-2pht01ct/targeted-verified/pytest.log",
+      "present_in_attached_tree": false,
+      "present_in_git_clone": false,
+      "mentions": [
+        {
+          "path": "docs/PROJECT_MANUAL.md",
+          "line": 1901
+        }
+      ]
+    },
+    {
+      "path": "reports/quality-reaudit-2pht01ct/test-coverage.json",
+      "present_in_attached_tree": false,
+      "present_in_git_clone": false,
+      "mentions": [
+        {
+          "path": "docs/PROJECT_MANUAL.md",
+          "line": 1914
+        }
+      ]
+    },
+    {
+      "path": "reports/quality-reaudit-2pht01ct/vite.log",
+      "present_in_attached_tree": false,
+      "present_in_git_clone": false,
+      "mentions": [
+        {
+          "path": "docs/PROJECT_MANUAL.md",
+          "line": 1906
+        }
+      ]
+    },
+    {
+      "path": "reports/readme-consolidation-20261022-dbuppcf0/consolidation-check.json",
+      "present_in_attached_tree": false,
+      "present_in_git_clone": false,
+      "mentions": [
+        {
+          "path": "docs/PROJECT_MANUAL.md",
+          "line": 1964
+        }
+      ]
+    },
+    {
+      "path": "reports/removed-large-bases-20261026",
+      "present_in_attached_tree": false,
+      "present_in_git_clone": false,
+      "mentions": [
+        {
+          "path": "AGENTS.md",
+          "line": 4159
+        },
+        {
+          "path": "docs/EVALUATION_HANDOFF.md",
+          "line": 129
+        }
+      ]
+    },
+    {
+      "path": "reports/shared-policy-aliyun-",
+      "present_in_attached_tree": false,
+      "present_in_git_clone": false,
+      "mentions": [
+        {
+          "path": "docs/EVALUATION_HANDOFF.md",
+          "line": 23
+        }
+      ]
+    },
+    {
+      "path": "reports/source-correctness-20261027-144337",
+      "present_in_attached_tree": false,
+      "present_in_git_clone": false,
+      "mentions": [
+        {
+          "path": "AGENTS.md",
+          "line": 4185
+        },
+        {
+          "path": "docs/EVALUATION_HANDOFF.md",
+          "line": 37
+        },
+        {
+          "path": "docs/FINE_TUNING_LESSONS.md",
+          "line": 89
+        }
+      ]
+    },
+    {
+      "path": "reports/source-correctness-20261027-144337/cloud-replay/content-review.json",
+      "present_in_attached_tree": false,
+      "present_in_git_clone": false,
+      "mentions": [
+        {
+          "path": "docs/EVALUATION_HANDOFF.md",
+          "line": 45
+        }
+      ]
+    },
+    {
+      "path": "reports/text-bf16-base-transfer-command-20261027-v1.sh",
+      "present_in_attached_tree": false,
+      "present_in_git_clone": false,
+      "mentions": [
+        {
+          "path": "AGENTS.md",
+          "line": 4143
+        },
+        {
+          "path": "docs/EVALUATION_HANDOFF.md",
+          "line": 76
+        }
+      ]
+    },
+    {
+      "path": "reports/text-eos-control-20261027-v1",
+      "present_in_attached_tree": false,
+      "present_in_git_clone": false,
+      "mentions": [
+        {
+          "path": "AGENTS.md",
+          "line": 4147
+        },
+        {
+          "path": "docs/FINE_TUNING_LESSONS.md",
+          "line": 89
+        }
+      ]
+    },
+    {
+      "path": "reports/text-http-sampling-launch-20261027-v1",
+      "present_in_attached_tree": false,
+      "present_in_git_clone": false,
+      "mentions": [
+        {
+          "path": "docs/EVALUATION_HANDOFF.md",
+          "line": 67
+        }
+      ]
+    },
+    {
+      "path": "reports/text-retrain-launch-20261027-v1/supervisor-launch.json",
+      "present_in_attached_tree": false,
+      "present_in_git_clone": false,
+      "mentions": [
+        {
+          "path": "AGENTS.md",
+          "line": 4149
+        },
+        {
+          "path": "docs/EVALUATION_HANDOFF.md",
+          "line": 105
+        }
+      ]
+    },
+    {
+      "path": "reports/text-source-label-audit-20261027-v1",
+      "present_in_attached_tree": false,
+      "present_in_git_clone": false,
+      "mentions": [
+        {
+          "path": "docs/EVALUATION_HANDOFF.md",
+          "line": 90
+        }
+      ]
+    },
+    {
+      "path": "reports/vision-unit-negative-control-20261027-v1",
+      "present_in_attached_tree": false,
+      "present_in_git_clone": false,
+      "mentions": [
+        {
+          "path": "docs/EVALUATION_HANDOFF.md",
+          "line": 72
+        }
+      ]
+    },
+    {
+      "path": "reports/vision-unit-pipeline-audit-20261027-v2",
+      "present_in_attached_tree": false,
+      "present_in_git_clone": false,
+      "mentions": [
+        {
+          "path": "docs/EVALUATION_HANDOFF.md",
+          "line": 72
+        }
+      ]
+    }
+  ],
+  "implementation_checks": [
+    {
+      "path": "assistant_app/backend/knowledge_store.py",
+      "reference_present": true,
+      "automotive_present": true,
+      "same_content": false
+    },
+    {
+      "path": "assistant_app/backend/knowledge_api.py",
+      "reference_present": true,
+      "automotive_present": true,
+      "same_content": false
+    },
+    {
+      "path": "assistant_app/backend/knowledge_embeddings.py",
+      "reference_present": true,
+      "automotive_present": true,
+      "same_content": true
+    },
+    {
+      "path": "assistant_app/backend/knowledge_processing.py",
+      "reference_present": true,
+      "automotive_present": true,
+      "same_content": false
+    },
+    {
+      "path": "assistant_app/backend/knowledge_consistency.py",
+      "reference_present": true,
+      "automotive_present": true,
+      "same_content": true
+    },
+    {
+      "path": "assistant_app/backend/knowledge_sources.py",
+      "reference_present": true,
+      "automotive_present": true,
+      "same_content": true
+    },
+    {
+      "path": "assistant_app/backend/quantity_review.py",
+      "reference_present": true,
+      "automotive_present": true,
+      "same_content": true
+    },
+    {
+      "path": "assistant_app/backend/visual_units.py",
+      "reference_present": true,
+      "automotive_present": true,
+      "same_content": true
+    },
+    {
+      "path": "assistant_app/backend/orchestration.py",
+      "reference_present": true,
+      "automotive_present": true,
+      "same_content": false
+    },
+    {
+      "path": "assistant_app/backend/runtime_prompts.py",
+      "reference_present": true,
+      "automotive_present": true,
+      "same_content": false
+    },
+    {
+      "path": "assistant_app/frontend/src/KnowledgeAdmin.tsx",
+      "reference_present": true,
+      "automotive_present": true,
+      "same_content": false
+    },
+    {
+      "path": "assistant_app/frontend/src/knowledge.css",
+      "reference_present": true,
+      "automotive_present": true,
+      "same_content": true
+    },
+    {
+      "path": "assistant_app/scripts/backup_knowledge.py",
+      "reference_present": true,
+      "automotive_present": true,
+      "same_content": true
+    },
+    {
+      "path": "assistant_app/scripts/restore_knowledge_release.py",
+      "reference_present": true,
+      "automotive_present": true,
+      "same_content": true
+    },
+    {
+      "path": "day1/generation.py",
+      "reference_present": true,
+      "automotive_present": true,
+      "same_content": true
+    },
+    {
+      "path": "day1/pipeline.py",
+      "reference_present": true,
+      "automotive_present": true,
+      "same_content": true
+    },
+    {
+      "path": "day1/multimodal/dataset.py",
+      "reference_present": true,
+      "automotive_present": true,
+      "same_content": true
+    },
+    {
+      "path": "scripts/run_finetuned_service.py",
+      "reference_present": true,
+      "automotive_present": true,
+      "same_content": true
+    },
+    {
+      "path": "scripts/prepare_customer_result.py",
+      "reference_present": true,
+      "automotive_present": true,
+      "same_content": true
+    }
+  ],
+  "automotive_existing_verification": {
+    "live_cases": {
+      "passed": 12,
+      "total": 12
+    },
+    "isolated_checks": {
+      "passed": 14,
+      "total": 14
+    },
+    "assistant_api_operations_each": {
+      "automotive": 37,
+      "reference": 37
+    },
+    "contract_differences": [],
+    "source": "reports/automotive-kb-20261123-v1/验收报告.md"
+  }
+}

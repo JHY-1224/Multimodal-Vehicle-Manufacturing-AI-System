@@ -1,0 +1,11 @@
+{
+  "updated": "2026-11-02",
+  "excluded": [
+    {
+      "source_record": "WEB20261030-001100",
+      "record_id": "4d29f1fcb39f46f38c7841e93ad38a76",
+      "sha256": "1c4bf97a6110e481e60871197d4a4d1eff4e94df1adfda28185873daf73eb583",
+      "reason": "owner_requested_removal"
+    }
+  ]
+}

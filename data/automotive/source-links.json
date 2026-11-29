@@ -1,0 +1,322 @@
+[
+  {
+    "id": "PA01",
+    "title": "整车涂装产污节点",
+    "stage": "涂装",
+    "public_source_urls": [
+      "https://www.mee.gov.cn/ywgz/fgbz/bz/bzwb/kxxjszn/202106/W020210809525125179644.pdf"
+    ]
+  },
+  {
+    "id": "PA02",
+    "title": "涂装体系及阴极电泳",
+    "stage": "涂装",
+    "public_source_urls": [
+      "https://www.mee.gov.cn/ywgz/fgbz/bz/bzwb/kxxjszn/202106/W020210809525125179644.pdf"
+    ]
+  },
+  {
+    "id": "PA03",
+    "title": "涂装源强核算边界",
+    "stage": "涂装",
+    "public_source_urls": [
+      "https://www.mee.gov.cn/ywgz/fgbz/bz/bzwb/wrfzjszc/202002/W020200213574302008065.pdf"
+    ]
+  },
+  {
+    "id": "PA04",
+    "title": "车身表面涂装工序与中涂",
+    "stage": "涂装",
+    "public_source_urls": [
+      "https://www.epa.gov/sites/default/files/2020-10/documents/c4s02_2h.pdf"
+    ]
+  },
+  {
+    "id": "PA05",
+    "title": "乘用车涂装 VOC 来源调查",
+    "stage": "环保",
+    "public_source_urls": [
+      "https://epd.georgia.gov/document/document/auto-and-light-duty-truck-assembly-coatings/download"
+    ]
+  },
+  {
+    "id": "PA06",
+    "title": "天津一汽丰田车间功能与涂装工序",
+    "stage": "涂装",
+    "public_source_urls": [
+      "https://www.eco-city.gov.cn/u/cms/www/202210/12105031rx9w.pdf"
+    ]
+  },
+  {
+    "id": "PA07",
+    "title": "汽车修补漆外观术语和来源隔离",
+    "stage": "涂装",
+    "public_source_urls": [
+      "https://www.axalta.com/content/dam/NA/HQ/Public/Axalta/Documents/Brochures/Axalta-Paint-Defects-Manual.pdf"
+    ]
+  },
+  {
+    "id": "PA08",
+    "title": "车漆 PMD 图像配准与标注范围",
+    "stage": "涂装",
+    "public_source_urls": [
+      "https://github.com/jessieorbit/CarPaint-PMD-Dataset/tree/2f2f80cdd10fd5e77fc25376c32162d0c052cecb"
+    ]
+  },
+  {
+    "id": "PA09",
+    "title": "整车涂装及外观检查工位官网案例",
+    "stage": "涂装",
+    "public_source_urls": [
+      "https://www.xiaomiauto.com/global/factory"
+    ]
+  },
+  {
+    "id": "ST01",
+    "title": "高强钢冲压回弹与侧壁卷曲",
+    "stage": "冲压",
+    "public_source_urls": [
+      "https://www.a-sp.org/wp-content/uploads/2020/08/High_Strength_Steel_Stamping_Design_Manual.pdf"
+    ]
+  },
+  {
+    "id": "ST02",
+    "title": "冲压到焊装的制造路线",
+    "stage": "冲压",
+    "public_source_urls": [
+      "https://static.sse.com.cn/stock/disclosure/announcement/c/202501/600418_20250114_GHRZ.pdf"
+    ]
+  },
+  {
+    "id": "DC01",
+    "title": "一体压铸工位与铸件在线检测",
+    "stage": "压铸",
+    "public_source_urls": [
+      "https://www.xiaomiauto.com/global/factory"
+    ]
+  },
+  {
+    "id": "BW01",
+    "title": "白车身拼装与涂装交接",
+    "stage": "白车身焊装",
+    "public_source_urls": [
+      "https://www.energy.gov/sites/default/files/nepapub/nepa_documents/RedDont/EA-1678-FEA-2009.pdf"
+    ]
+  },
+  {
+    "id": "BW02",
+    "title": "车身电阻点焊过程可观测量",
+    "stage": "白车身焊装",
+    "public_source_urls": [
+      "https://github.com/smartdatapolito/resistance_spot_welding_dataset"
+    ]
+  },
+  {
+    "id": "BW03",
+    "title": "点焊实验表的用途与边界",
+    "stage": "白车身焊装",
+    "public_source_urls": [
+      "https://data.mendeley.com/datasets/rwh8kjzdch/3"
+    ]
+  },
+  {
+    "id": "BW04",
+    "title": "纯电整车厂焊装与电池电驱工段分工",
+    "stage": "白车身焊装",
+    "public_source_urls": [
+      "https://www.energy.gov/sites/default/files/2025-01/final-fonsi-ea-2251-rivian-stanton-springs-north-2024-12.pdf"
+    ]
+  },
+  {
+    "id": "AS01",
+    "title": "新能源乘用车总装分支及检测线",
+    "stage": "总装",
+    "public_source_urls": [
+      "https://static.sse.com.cn/stock/disclosure/announcement/c/202501/600418_20250114_GHRZ.pdf"
+    ]
+  },
+  {
+    "id": "AS02",
+    "title": "总装完整性、淋雨线和出厂检查",
+    "stage": "总装",
+    "public_source_urls": [
+      "https://www.eco-city.gov.cn/u/cms/www/202210/12105031rx9w.pdf"
+    ]
+  },
+  {
+    "id": "AS03",
+    "title": "线束、管卡和管路固定件视觉证据",
+    "stage": "总装",
+    "public_source_urls": [
+      "https://zenodo.org/records/10459003"
+    ]
+  },
+  {
+    "id": "EO01",
+    "title": "下线质量检查及异响复核",
+    "stage": "下线检测",
+    "public_source_urls": [
+      "https://www.energy.gov/sites/default/files/nepapub/nepa_documents/RedDont/EA-1678-FEA-2009.pdf"
+    ]
+  },
+  {
+    "id": "EO02",
+    "title": "整车检验是什么工序",
+    "stage": "下线检测",
+    "public_source_urls": [
+      "https://www.toyota.co.jp/jp/about_toyota/facility/toyota_kaikan/factory/image/booklet/guidebook.pdf"
+    ]
+  },
+  {
+    "id": "BA01",
+    "title": "电芯混料、电极、装配及化成",
+    "stage": "电芯",
+    "public_source_urls": [
+      "https://www.energy.gov/sites/default/files/2022-08/LPO_Ultium_Lordstown-SpringHill_EA_FONSI_August2022.pdf"
+    ]
+  },
+  {
+    "id": "BA02",
+    "title": "电芯分级至模组、电池包组装及测试",
+    "stage": "电池包",
+    "public_source_urls": [
+      "https://static.nhtsa.gov/nhtsa/downloads/CAFE/2023-NPRM-LD-2b3-2027-2035/Argonne-Databases/Documentation/BatPaC%20v5%20Manual-July%202022.pdf"
+    ]
+  },
+  {
+    "id": "BA03",
+    "title": "试制电芯电极和化成流程",
+    "stage": "电芯",
+    "public_source_urls": [
+      "https://www.bmwgroup-werke.com/content/dam/grpw/websites/bmwgroup-werke_com/produktionskompetenz/Umwelterklaerung_2024-Parsdorf-BMW_Group.pdf"
+    ]
+  },
+  {
+    "id": "BA04",
+    "title": "上海电池模组与 Pack 生产线公开图",
+    "stage": "电池包",
+    "public_source_urls": [
+      "https://ir.tesla.com/_flysystem/s3/sec/000156459020019776/tsla-8k_20200429-gen.pdf"
+    ]
+  },
+  {
+    "id": "BA05",
+    "title": "电动车电池焊缝外观图像的证据范围",
+    "stage": "电池焊缝",
+    "public_source_urls": [
+      "https://zenodo.org/records/14025630"
+    ]
+  },
+  {
+    "id": "DR01",
+    "title": "电机绕组与逆变器技术选型边界",
+    "stage": "电驱",
+    "public_source_urls": [
+      "https://www.osti.gov/pages/servlets/purl/1763457"
+    ]
+  },
+  {
+    "id": "TR01",
+    "title": "制造设备数据与工件标识连接",
+    "stage": "质量追溯",
+    "public_source_urls": [
+      "https://nvlpubs.nist.gov/nistpubs/ams/NIST.AMS.200-2.pdf"
+    ]
+  },
+  {
+    "id": "TR02",
+    "title": "产品模型版本与测量数据追溯",
+    "stage": "质量追溯",
+    "public_source_urls": [
+      "https://nvlpubs.nist.gov/nistpubs/ams/NIST.AMS.100-24.pdf"
+    ]
+  },
+  {
+    "id": "TR03",
+    "title": "整车全流程质量记录",
+    "stage": "质量追溯",
+    "public_source_urls": [
+      "https://www.bydglobal.com/material/__CN/group-official-website/file/en/esg/report/2025-byd-sustainability-report-en.pdf"
+    ]
+  },
+  {
+    "id": "TR04",
+    "title": "入厂物流、生产物流与整车发运",
+    "stage": "制造物流",
+    "public_source_urls": [
+      "https://static.sse.com.cn/stock/disclosure/announcement/c/202501/600418_20250114_GHRZ.pdf"
+    ]
+  },
+  {
+    "id": "SC01",
+    "title": "拉伸与弯曲成形性试验边界",
+    "stage": "冲压",
+    "public_source_urls": [
+      "https://ahssinsights.org/forming/testing-characterization-forming/bend-testing/"
+    ]
+  },
+  {
+    "id": "SC02",
+    "title": "孔扩与板件边缘开裂",
+    "stage": "冲压",
+    "public_source_urls": [
+      "https://ahssinsights.org/forming/testing-characterization-forming/hole-expansion-testing/"
+    ]
+  },
+  {
+    "id": "SC03",
+    "title": "冲压试验数字图像相关测量",
+    "stage": "冲压",
+    "public_source_urls": [
+      "https://ahssinsights.org/forming/dic-camera-considerations/"
+    ]
+  },
+  {
+    "id": "SW01",
+    "title": "电阻点焊界面破坏与拔出破坏",
+    "stage": "白车身焊装",
+    "public_source_urls": [
+      "https://pmc-oa-opendata.s3.amazonaws.com/PMC7915707.1/PMC7915707.1.xml?md5=03a2d8da7efa250bb74fdd84b951db95"
+    ]
+  },
+  {
+    "id": "SW02",
+    "title": "先进高强钢点焊仿真与验证",
+    "stage": "白车身焊装",
+    "public_source_urls": [
+      "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8467318/fullTextXML"
+    ]
+  },
+  {
+    "id": "SW03",
+    "title": "复合板点焊的截面与熔核检验",
+    "stage": "白车身焊装",
+    "public_source_urls": [
+      "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8230816/fullTextXML"
+    ]
+  },
+  {
+    "id": "EE01",
+    "title": "汽车 ECU 末端视觉与视角控制",
+    "stage": "下线检测",
+    "public_source_urls": [
+      "https://pmc-oa-opendata.s3.amazonaws.com/PMC7349585.1/PMC7349585.1.xml?md5=dfd241ac1f28573ab7b349fef9767265"
+    ]
+  },
+  {
+    "id": "WV01",
+    "title": "电池焊缝外观：中线和边界的定位",
+    "stage": "电池焊缝",
+    "public_source_urls": [
+      "https://zenodo.org/records/14025630"
+    ]
+  },
+  {
+    "id": "WV02",
+    "title": "电池焊缝外观：照度与可见性",
+    "stage": "电池焊缝",
+    "public_source_urls": [
+      "https://zenodo.org/records/14025630"
+    ]
+  }
+]

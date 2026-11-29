@@ -1,0 +1,11 @@
+/collection-*/
+/curation-*/
+/coatingdet-development-20261128/
+
+# Public V3 subset: attributed crops, original form images, and their annotations.
+!/curation-20261128-v3/
+/curation-20261128-v3/*
+!/curation-20261128-v3/dataset-readiness.json
+!/curation-20261128-v3/gpu-inputs/
+/curation-20261128-v3/gpu-inputs/*
+!/curation-20261128-v3/gpu-inputs/vision/
