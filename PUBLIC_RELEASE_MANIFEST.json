@@ -1869,8 +1869,8 @@
     },
     {
       "path": "docs/NEV_27B_32B_FINETUNING_LOG.md",
-      "bytes": 11895,
-      "sha256": "f3f9af300533d711aef470dfd08e498378d8ebea7101a040befd4c33dbc919fe"
+      "bytes": 22377,
+      "sha256": "142c7edb79280f3f52fdd7ad0aa02dc6bf5870952623e4422c90c45e2c85df68"
     },
     {
       "path": "docs/NEV_27B_SINGLE_GPU_DATA_PREP.md",
@@ -1879,8 +1879,8 @@
     },
     {
       "path": "docs/NEV_LORA_POC_RUNBOOK.md",
-      "bytes": 12087,
-      "sha256": "71937927736765637b1c65cf37391aabf9633718f5253f7a2482acb2fde8a0e4"
+      "bytes": 14181,
+      "sha256": "61d1e7fced4ea263958b085cc35f761c14d32763c5a1756fe79c3676d454858b"
     },
     {
       "path": "docs/NEV_PAINT_DATASET_V2.md",
@@ -3263,6 +3263,11 @@
       "sha256": "a033e9d694d95edf6843fc3e5dfd57244a8d77dd51adb60b899db479163461e4"
     },
     {
+      "path": "scripts/compare_workorder_scores.py",
+      "bytes": 2435,
+      "sha256": "c2a503725ac3d508d0091931df291348350b16d1402f8a2a18e8235670e82f09"
+    },
+    {
       "path": "scripts/customer_package.py",
       "bytes": 8440,
       "sha256": "2ee272dabf7056e79e6ab83ce91cb2b555d5fa5cc802a6e188c3117291147e42"
@@ -3363,6 +3368,11 @@
       "sha256": "5036959e8a8b5e964b84f732e3120ef90de0749e0e592b35bb90d42d405d7ad8"
     },
     {
+      "path": "scripts/verify_workorder_fields.py",
+      "bytes": 3553,
+      "sha256": "1d24104d6247711de2ec12b08a1929b07809c60987b237b18a81856a5baaa7d7"
+    },
+    {
       "path": "tests/__init__.py",
       "bytes": 0,
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
@@ -3411,6 +3421,11 @@
       "path": "tests/test_center_evidence.py",
       "bytes": 4548,
       "sha256": "0eaa73c49f6922e94cbbbc7a5caafd9a4a94b6f8f7a813119394460bb65b3b47"
+    },
+    {
+      "path": "tests/test_compare_workorder_scores.py",
+      "bytes": 1080,
+      "sha256": "99bea113922104f15db3e2215397420abfa46a20f3b51dafb8a77ce58d600dee"
     },
     {
       "path": "tests/test_correction_review.py",
@@ -3648,6 +3663,11 @@
       "sha256": "5a0ec79fd1ff26690732c66d96ac9454b13dea97757c4b4dd84f50391d139cdb"
     },
     {
+      "path": "tests/test_verify_workorder_fields.py",
+      "bytes": 1722,
+      "sha256": "9203c20f6b320f4985617aa71edb18da48178a2b4837cf1719a848096329e5e2"
+    },
+    {
       "path": "tests/test_versions.py",
       "bytes": 1782,
       "sha256": "39b1baa49f04c76beaabda0c26b51812decd8672e116d306f9d1346e3a3c3c73"
@@ -3668,8 +3688,8 @@
       "sha256": "432092f6317b2ebe15fc2f361b19631c5487f53f2f5c2845c53322e715e70b95"
     }
   ],
-  "public_source_files": 733,
-  "source_bytes": 272468943,
+  "public_source_files": 737,
+  "source_bytes": 272490309,
   "automotive_knowledge": {
     "private_cards_in_public_repo": 0,
     "public_catalog": "data/automotive/source-links.json",
