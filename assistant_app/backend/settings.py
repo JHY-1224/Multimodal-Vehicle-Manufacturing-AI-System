@@ -30,6 +30,7 @@ class Settings(BaseSettings):
     text_mode: str = 'finetuned_lora'
     vision_mode: str = 'vision_base'
     allow_base_preview: bool = False
+    plain_text_first_turn: bool = False
     text_model_path: Path = ROOT / 'models/base/Qwen3.5-9B'
     vision_model_path: Path = ROOT / 'models/base/Qwen3-VL-8B-Instruct'
     vision_adapter_path: Path | None = None

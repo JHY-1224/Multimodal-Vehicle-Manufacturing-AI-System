@@ -149,8 +149,8 @@
     },
     {
       "path": "assistant_app/backend/orchestration.py",
-      "bytes": 22697,
-      "sha256": "b5b5b2770a0267b27307f502dbdfe49ecf704b9f6f1c775ad3d89b41a7bc32e1"
+      "bytes": 23176,
+      "sha256": "e664623a3483959d70a8249a2b7d7e40aacbf5da7a2713a57c2a430df81d86c8"
     },
     {
       "path": "assistant_app/backend/prompts.py",
@@ -184,8 +184,8 @@
     },
     {
       "path": "assistant_app/backend/settings.py",
-      "bytes": 10078,
-      "sha256": "87e25f48a2df3b11fec080c704d1d20da3fd35c1c86e1f9c7a84a80dfc6440e2"
+      "bytes": 10118,
+      "sha256": "51eda3cdbb9b175bea0e77214284e1f5aee58ea0bda85d16a37d3a3b0089ce70"
     },
     {
       "path": "assistant_app/backend/visual_units.py",
@@ -224,8 +224,8 @@
     },
     {
       "path": "assistant_app/configs/nev-27b-32b.example.env",
-      "bytes": 1324,
-      "sha256": "b186c1df5afc405004ec627e21fd31a4a944a6365279f98917b322e5a2128ae5"
+      "bytes": 1361,
+      "sha256": "ddb64913ab260da463c62b7a002f4301d863deff7a445f579a6c3900b225aa65"
     },
     {
       "path": "assistant_app/configs/nev-model-profiles/kimi-k3-1-pro.json",
@@ -544,8 +544,8 @@
     },
     {
       "path": "assistant_app/tests/test_prompt_policy.py",
-      "bytes": 12645,
-      "sha256": "36c2301cbd76de59b965ffe067bf5ff4551b3a98df71cfd10b5766a7804e87e3"
+      "bytes": 13950,
+      "sha256": "8db5d48056531bc688ba2add59280a6f4b0dc06132024fdd99ade5b463377539"
     },
     {
       "path": "assistant_app/tests/test_quantity_review.py",
@@ -1854,8 +1854,8 @@
     },
     {
       "path": "docs/NEV_27B_SINGLE_GPU_DATA_PREP.md",
-      "bytes": 7283,
-      "sha256": "f31d268983de07675497b9b8943e49fa2384f120f5b040d26ac94001592ff1f2"
+      "bytes": 8606,
+      "sha256": "e5ecbae18df4706cdef6a68f46c476fa4676788dab897e76f37f515ffe034356"
     },
     {
       "path": "docs/NEV_LORA_POC_RUNBOOK.md",
@@ -3649,7 +3649,7 @@
     }
   ],
   "public_source_files": 729,
-  "source_bytes": 272437555,
+  "source_bytes": 272440739,
   "automotive_knowledge": {
     "private_cards_in_public_repo": 0,
     "public_catalog": "data/automotive/source-links.json",
