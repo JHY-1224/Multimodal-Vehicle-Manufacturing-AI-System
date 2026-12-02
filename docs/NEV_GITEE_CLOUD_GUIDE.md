@@ -34,6 +34,6 @@ chmod 600 .runtime/kimi-cloud.env
 - 用 `/health/live` 检查网页进程，用 `/health/ready` 和 `/api/assistant/status` 检查模型及通道状态。两路模型名称都应是 `kimi-k3.1-pro`。
 - 健康检查使用简短合成提示验证实际 Kimi 接线，成功结果缓存 15 分钟。用户提问与上传的资料按正常应用调用处理。
 - 若健康检查失败，检查工作空间的地域、API Key、模型权限和额度，以及 `ASSISTANT_MODEL_HOSTS` 与配置端点是否一致。图片或文字请求报错时，保留状态码和请求 ID，处理后重新提交。
-- 仓库中的现场验收成绩对应内部已训练 Qwen 版本。公开版使用所在工作空间的 Kimi，效果以该环境的业务验证为准。
+- 仓库中的冻结开发评测成绩对应内部已训练 Qwen 版本。公开版使用所在工作空间的 Kimi，效果以该环境的业务验证为准。
 
 [功能与项目组成](NEV_PROJECT_MANUAL.md) · [许可证](../LICENSE) · [数据许可](../DATA_LICENSE.md)
