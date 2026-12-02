@@ -4,6 +4,7 @@ import json
 import httpx
 
 from assistant_app.backend.model_clients import ModelClients
+from assistant_app.backend.manufacturing_guidance import guidance
 from assistant_app.backend.settings import Settings
 
 
@@ -30,3 +31,12 @@ def test_kimi_cloud_health_uses_one_cached_real_route_for_text_and_vision():
     assert len(requests) == 1
     assert requests[0].url.path == "/v1/chat/completions"
     assert json.loads(requests[0].content)["max_tokens"] == 8
+
+
+def test_thermal_guidance_separates_liquid_receiver_and_suction_separator():
+    receiver = dict(guidance("汽车空调制冷剂回路的贮液器承担什么作用？"))
+    assert "储存液态制冷剂" in receiver["refrigerant_receiver"]
+    assert "稳定供液" in receiver["refrigerant_receiver"]
+    assert "低压气液分离器" in receiver["refrigerant_receiver"]
+    assert "refrigerant_receiver" not in dict(guidance("冷却水泵的作用是什么？"))
+    assert "入口温度" in dict(guidance("把冷得更快写成验收要求"))["cooling_acceptance"]
