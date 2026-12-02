@@ -27,9 +27,14 @@ def main():
     p.add_argument('--dry-run', action='store_true')
     p.add_argument('--max-steps', type=int, default=-1, help='Set 1 for the first CUDA smoke run')
     p.add_argument('--max-length', type=int, default=4096)
+    p.add_argument('--init-adapter', type=Path, help='Continue from an existing adapter for the same verified base')
+    p.add_argument('--epochs', type=int, default=1)
+    p.add_argument('--learning-rate', type=float, default=2e-4)
     args = p.parse_args()
     if args.max_steps == 0 or args.max_steps < -1 or not 512 <= args.max_length <= 8192:
         p.error('Invalid steps/context budget')
+    if args.epochs < 1 or not 0 < args.learning_rate <= 1:
+        p.error('Invalid epoch count or learning rate')
     rows = load_records(args.data, args.allow_unreviewed)
     train = [r for r in rows if r['split'] == 'train']
     if not train:
@@ -39,6 +44,13 @@ def main():
     text = config.get('text_config', config)
     if config.get('model_type') != 'qwen3_vl' or text.get('hidden_size') != 4096:
         raise ValueError('Expected Qwen3-VL-8B-Instruct architecture')
+    adapter = args.init_adapter.resolve() if args.init_adapter else None
+    if adapter:
+        adapter_config = json.loads((adapter / 'adapter_config.json').read_text())
+        if Path(adapter_config['base_model_name_or_path']).resolve() != model_dir:
+            raise ValueError('Initial adapter uses a different checkpoint')
+        with (adapter / 'adapter_model.safetensors').open('rb') as weights:
+            initial_sha256 = hashlib.file_digest(weights, 'sha256').hexdigest()
     state = {'model_dir': str(model_dir), 'train_rows': len(train),
              'validation_rows': sum(r['split'] == 'validation' for r in rows),
              'test_rows': sum(r['split'] == 'test' for r in rows),
@@ -46,7 +58,9 @@ def main():
              'expert_reviewed': all(r.get('expert_reviewed') for r in train),
              'source_groups': sorted({r['source_group'] for r in train}),
              'dry_run': args.dry_run, 'gpu_tested': False}
-    state.update(max_steps=args.max_steps, purpose='smoke' if args.max_steps > 0 else 'development_sft')
+    state.update(max_steps=args.max_steps, purpose='smoke' if args.max_steps == 1 else 'development_sft',
+                 epochs=args.epochs, learning_rate=args.learning_rate,
+                 init_adapter_sha256=initial_sha256 if adapter else None)
     print(json.dumps(state, ensure_ascii=False, indent=2), flush=True)
     if args.dry_run:
         return
@@ -70,6 +84,16 @@ def main():
         finetune_attention_modules=True, finetune_mlp_modules=True,
         r=16, lora_alpha=16, lora_dropout=0, bias='none', random_state=3407,
         use_rslora=False, loftq_config=None)
+    if adapter:
+        from peft import get_peft_model_state_dict, set_peft_model_state_dict
+        from safetensors.torch import load_file
+        tensors = load_file(adapter / 'adapter_model.safetensors')
+        existing = get_peft_model_state_dict(model)
+        if tensors.keys() != existing.keys() or any(tensors[name].shape != value.shape
+                                                   for name, value in existing.items()):
+            raise ValueError('Initial adapter keys or shapes differ from the continuation configuration')
+        set_peft_model_state_dict(model, tensors)
+        del tensors, existing
     FastVisionModel.for_training(model)
     # Bound pixels separately from text length; never silently truncate image tokens.
     processor.image_processor.size = {'shortest_edge': 256 * 32 * 32, 'longest_edge': 1536 * 32 * 32}
@@ -95,8 +119,8 @@ def main():
     trainer = SFTTrainer(model=model, processing_class=processor, train_dataset=data,
         data_collator=collator, args=SFTConfig(
             output_dir=str(run / 'checkpoints'), per_device_train_batch_size=1,
-            gradient_accumulation_steps=4, num_train_epochs=1, max_steps=args.max_steps,
-            learning_rate=2e-4, warmup_steps=0, logging_steps=1, optim='adamw_8bit',
+            gradient_accumulation_steps=4, num_train_epochs=args.epochs, max_steps=args.max_steps,
+            learning_rate=args.learning_rate, warmup_steps=0, logging_steps=1, optim='adamw_8bit',
             bf16=is_bfloat16_supported(), fp16=not is_bfloat16_supported(),
             remove_unused_columns=False, dataset_kwargs={'skip_prepare_dataset': True},
             max_length=None, packing=False, report_to='none', save_strategy='epoch',

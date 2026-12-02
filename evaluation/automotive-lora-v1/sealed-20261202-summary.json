@@ -1,0 +1,23 @@
+{
+  "release": "nev-sealed-20261202",
+  "scope": "frozen_development_evaluation",
+  "text": {
+    "base_model": "Qwen/Qwen3.5-9B",
+    "passed": 139,
+    "total": 140,
+    "normally_ended": 140,
+    "manufacturing": {"passed": 119, "total": 120},
+    "thermal_management": {"passed": 20, "total": 20},
+    "failed_ids": ["QAC01"],
+    "grading_model": "kimi-k3.1-pro"
+  },
+  "vision": {
+    "base_model": "Qwen/Qwen3-VL-8B-Instruct",
+    "passed": 165,
+    "total": 168,
+    "direct_passed": 163,
+    "regression": {"passed": 149, "total": 152},
+    "holdout": {"passed": 16, "total": 16},
+    "failed_ids": ["BV048", "BV056", "BV094"]
+  }
+}

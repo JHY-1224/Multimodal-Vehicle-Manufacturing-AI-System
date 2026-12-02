@@ -1,6 +1,6 @@
 # 多模态整车制造工艺AI智能系统助手入口
 
-本项目的本机配置、启动和停止请参阅 [多模态整车制造工艺AI智能系统 README](../README.md)。以下是继承的涂镀智溯开发记录。
+当前整车版支持私有封板双模型和公开 Kimi 云端配置。入口见[整车开发手册](../docs/NEV_PROJECT_MANUAL.md)、[源码与接口索引](../docs/NEV_SOURCE_INDEX.md)与[公开云端版使用手册](../docs/NEV_GITEE_CLOUD_GUIDE.md)。以下保留助手复用基础、接口合同和历史配置。
 
 # 涂镀智溯 · 多模态工艺助手
 

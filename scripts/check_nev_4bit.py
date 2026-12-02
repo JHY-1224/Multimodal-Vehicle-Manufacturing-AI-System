@@ -16,7 +16,8 @@ def main():
     args = parser.parse_args()
     base = args.model_dir.resolve()
     name = base.name
-    if name not in {"Qwen3.8-27B", "Qwen3-VL-32B-Instruct"}:
+    vision_models = {"Qwen3.5-9B", "Qwen3-VL-32B-Instruct"}
+    if name != "Qwen3.8-27B" and name not in vision_models:
         parser.error("Specify a supported, verified official model directory")
     receipt = json.loads((base / "download-verified.json").read_text())
     if receipt.get("status") != "verified" or receipt.get("model_id") != "Qwen/" + name:
@@ -48,7 +49,7 @@ def main():
     if any(isinstance(m, bnb.nn.Linear4bit) for m in model.model.visual.modules()):
         raise RuntimeError("The vision encoder must retain its original precision for serving")
     proc = AutoProcessor.from_pretrained(base, local_files_only=True, trust_remote_code=False)
-    visual = name == "Qwen3-VL-32B-Instruct"
+    visual = name in vision_models
     if visual:
         content = [{"type": "image", "image": Image.new("RGB", (224, 224), "red")},
                    {"type": "text", "text": "这张纯色图是什么颜色？只说颜色名称。"}]

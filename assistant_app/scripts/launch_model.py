@@ -43,12 +43,12 @@ def runtime_options(kind, quantization, environ):
     options = ['--dtype', 'bfloat16', '--enforce-eager']
     if quantization == 'bitsandbytes':
         options += ['--load-format', 'bitsandbytes']
-    if kind == 'text':
+    if kind in ('text', 'unified'):
         backend = environ.get('ASSISTANT_TEXT_GDN_PREFILL_BACKEND', 'triton')
         if backend not in ('triton', 'flashinfer', 'cutedsl'):
             raise ValueError('Unsupported explicit GDN prefill backend')
         options += ['--gdn-prefill-backend', backend]
-    else:
+    if kind in ('vision', 'unified'):
         minimum = int(environ.get('ASSISTANT_VISION_MIN_PIXELS', '262144'))
         maximum = int(environ.get('ASSISTANT_VISION_MAX_PIXELS', '1572864'))
         if not 0 < minimum <= maximum <= 16777216 or minimum % 1024 or maximum % 1024:
@@ -59,7 +59,8 @@ def runtime_options(kind, quantization, environ):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument('kind', choices=['text', 'vision'])
+    parser.add_argument('kind', choices=['text', 'vision', 'unified'],
+                        help='unified serves a Qwen3.5 VLM using the text model path and port, with image inputs enabled')
     parser.add_argument('--env-file', type=Path)
     args = parser.parse_args()
     if args.env_file:
@@ -67,14 +68,16 @@ def main():
         load_dotenv(args.env_file, override=False)
     s, kind = Settings(), args.kind
     from assistant_app.backend.model_clients import vision_as_text
-    component = s if kind == 'text' else vision_as_text(s)
-    if (s.text_mode == 'approved_cloud' if kind == 'text' else s.vision_mode == 'approved_cloud'):
+    component = vision_as_text(s) if kind == 'vision' else s
+    model_kind = 'vision' if kind == 'vision' else 'text'
+    architecture = 'qwen3_vl' if kind == 'vision' else 'qwen3_5'
+    if component.text_mode == 'approved_cloud':
         raise SystemExit('当前选择云端模型，无需启动本地GPU服务；切回本地时请提供单独的本地配置文件')
     if not shutil.which('nvidia-smi'):
         raise SystemExit('此入口需要云端NVIDIA环境；本机Web无需启动GPU模型')
     if not os.environ.get('CUDA_VISIBLE_DEVICES'):
         raise SystemExit('请显式设置CUDA_VISIBLE_DEVICES；不会选择或清理未知GPU进程')
-    prefix = 'ASSISTANT_' + kind.upper()
+    prefix = 'ASSISTANT_' + model_kind.upper()
     fraction = float(os.environ.get(prefix + '_GPU_MEMORY_UTILIZATION', '0'))
     if not 0 < fraction <= .9:
         raise SystemExit('请显式设置每个模型的_GPU_MEMORY_UTILIZATION；同卡预算之和须留有余量')
@@ -83,11 +86,11 @@ def main():
     for name in ('vllm', 'torch', 'transformers'):
         versions[name] = importlib.metadata.version(name)
     print(json.dumps({'versions': versions, 'kind': kind, 'gpu_budget': fraction}, ensure_ascii=False), flush=True)
-    path = s.text_model_path if kind == 'text' else s.vision_model_path
-    port = int(os.environ.get(prefix + '_PORT', '5101' if kind == 'text' else '5102'))
-    served = s.text_served_model if kind == 'text' else s.vision_served_model
+    path = component.text_model_path
+    port = int(os.environ.get(prefix + '_PORT', '5101' if model_kind == 'text' else '5102'))
+    served = component.text_served_model
     extra = []
-    inventory(component.text_model_path, 'qwen3_5' if kind == 'text' else 'qwen3_vl')
+    inventory(component.text_model_path, architecture)
     if kind == 'text':
         extra += ['--language-model-only']
     else:
@@ -112,9 +115,9 @@ def main():
             raise SystemExit('Unsupported explicit quantization')
         extra += ['--quantization', quantization]
     extra += runtime_options(kind, quantization, os.environ)
-    if kind == 'text' and s.local_text_thinking:
+    if model_kind == 'text' and s.local_text_thinking:
         extra += ['--reasoning-parser', 'qwen3']
-    inventory(path, 'qwen3_5' if kind == 'text' else 'qwen3_vl')
+    inventory(path, architecture)
     with socket.socket() as check:
         check.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
         try:

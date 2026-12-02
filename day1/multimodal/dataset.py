@@ -26,6 +26,8 @@ def load_records(path, allow_unreviewed=False):
             raise ValueError(f'{ident}: missing question, answer or provenance')
         if 'system' in row and (not isinstance(row['system'], str) or not row['system'].strip()):
             raise ValueError(f'{ident}: system must be a nonempty policy string')
+        if 'image_first' in row and type(row['image_first']) is not bool:
+            raise ValueError(f'{ident}: image_first must be a boolean')
         images = row.get('images')
         if not isinstance(images, list) or not 1 <= len(images) <= 3:
             raise ValueError(f'{ident}: require 1–3 images')
@@ -53,10 +55,12 @@ def load_records(path, allow_unreviewed=False):
 
 def conversation(row):
     from PIL import Image
-    content = [{'type': 'text', 'text': row['question']}]
+    question = {'type': 'text', 'text': row['question']}
+    content = []
     for path in row['_paths']:
         with Image.open(path) as image:
             content.append({'type': 'image', 'image': image.convert('RGB')})
+    content.insert(len(content) if row.get('image_first') else 0, question)
     messages = [{'role': 'system', 'content': row['system']}] if row.get('system') else []
     messages.extend([{'role': 'user', 'content': content},
                      {'role': 'assistant', 'content': [{'type': 'text', 'text': row['answer']}]}])
@@ -66,10 +70,10 @@ def conversation(row):
 def _conversation_batch(batch):
     """HF transforms receive batches, even for a single integer index."""
     return {'messages': [conversation({'question': question, 'answer': answer,
-                                      '_paths': paths, 'system': system})['messages']
-                         for question, answer, paths, system in zip(
+                                      '_paths': paths, 'system': system, 'image_first': image_first})['messages']
+                         for question, answer, paths, system, image_first in zip(
                              batch['question'], batch['answer'], batch['_paths'],
-                             batch['system'], strict=True)]}
+                             batch['system'], batch['image_first'], strict=True)]}
 
 
 def training_dataset(rows):
@@ -81,5 +85,6 @@ def training_dataset(rows):
     from datasets import Dataset
     data = Dataset.from_list([{'question': row['question'], 'answer': row['answer'],
                                'system': row.get('system', ''),
+                               'image_first': row.get('image_first', False),
                                '_paths': [str(path) for path in row['_paths']]} for row in rows])
     return data.with_transform(_conversation_batch)

@@ -12,6 +12,9 @@ from .diagram_geometry import checked_diagram, diagram_label_image, diagram_tran
 from .schemas import VisionEvidence
 from .visual_units import canonical_units
 from .runtime_prompts import injection_signals, policy_metadata, prompts
+from .manufacturing_checks import check_business_evidence
+from .manufacturing_guidance import guidance
+from .quality_evidence import check as check_quality_evidence, photo_only_disposition
 
 TERMINAL = ('done', 'failed', 'cancelled', 'interrupted')
 DIAGRAM_DIRECTION_QUESTION = re.compile(r'箭头|箭尖|连线|回路|闭环|流向|流程[简示意]*图|起点.{0,12}终点')
@@ -51,6 +54,8 @@ class Jobs:
                 self.knowledge.require(metadata['knowledge_actor'], base)
 
     async def run(self, job, route=None):
+        started = time.perf_counter()
+        admitted = None
         ident = job['id']
         models = route.client if route else self.models
         settings = route.settings if route else self.settings
@@ -66,6 +71,7 @@ class Jobs:
         try:
             async with asyncio.timeout(self.settings.request_timeout):
                 async with self.slots:
+                    admitted = time.perf_counter()
                     self.authorize(job)
                     state = text_artifact_state(settings)
                     if state not in ('base_preview', 'finetuned_lora', 'finetuned_merged', 'approved_cloud'):
@@ -147,6 +153,17 @@ class Jobs:
                     self.phase(ident, 'analyzing')
                     history, trimmed = self.history(job)
                     question = job['text'] or '请描述图片可见内容，读取可辨识文字，说明不确定处，并询问我想进一步了解什么。'
+                    decision = None
+                    if settings.industry_policy == 'automotive':
+                        standalone = (not history and not trimmed and not metadata.get('knowledge_base_ids')
+                                      and not metadata.get('review_notices')
+                                      and not any(signals.values()) and transcribed_diagram is None)
+                        if standalone:
+                            decision = (photo_only_disposition(question) if image_ids
+                                        else check_quality_evidence(question) or check_business_evidence(question))
+                        supplemental = guidance(question) if decision is None and not signals['question'] else []
+                    else:
+                        supplemental = []
                     current = {'user_original_question': question, 'vision_evidence': evidence,
                                'review_notices': metadata.get('review_notices', []),
                                'context_trimmed': trimmed, 'source': '模型识别，未经人工确认',
@@ -154,6 +171,10 @@ class Jobs:
                                'note': '历史图片只保留读取结果；原图过期时不能声称仍可看见。'}
                     knowledge_refs = []
                     system = system_prompt
+                    if supplemental:
+                        metadata['automotive_guidance'] = [name for name, _ in supplemental]
+                        metadata['automotive_guidance_version'] = 'v2'
+                        system += '\n\n本题相关的通用核查方法。请按实际提供的证据回答。\n' + '\n'.join(note for _, note in supplemental)
                     if metadata.get('knowledge_base_ids'):
                         # Image observations participate in text retrieval without pretending to be image embeddings.
                         lookup = question + ' ' + ' '.join(' '.join(v['visible_observations']) for v in evidence)
@@ -228,7 +249,11 @@ class Jobs:
                         raise ModelError('context_budget', '图像信息超过上下文预算，请拆成较少图片或裁剪局部')
                     self.phase(ident, 'generating')
                     self.authorize(job)
-                    if transcribed_diagram is None:
+                    if decision:
+                        answer = decision.answer
+                        metadata['quality_evidence'] = {'version': 'v1', 'rule': decision.rule,
+                                                        'sources': decision.sources}
+                    elif transcribed_diagram is None:
                         answer, info = await models.call('text', messages)
                         meta.append({'kind': 'text', **info})
                     else:
@@ -240,6 +265,9 @@ class Jobs:
                             raise ModelError('knowledge_citation_invalid', '回答引用了未提供的知识条目，已阻止提交')
                     metadata.update(calls=meta, text_state=state, model_profile=profile,
                                     prompt_policy=policy, input_signals=signals, context_trimmed=trimmed)
+                    if settings.industry_policy == 'automotive':
+                        metadata['processing_ms'] = round((time.perf_counter() - admitted) * 1000, 2)
+                        metadata['queue_ms'] = round((admitted - started) * 1000, 2)
                     self.store.execute('UPDATE jobs SET answer=?,metadata=? WHERE id=?',
                                        (answer, json.dumps(metadata, ensure_ascii=False), ident))
                     self.phase(ident, 'done')
@@ -250,7 +278,19 @@ class Jobs:
         except (ModelError, TimeoutError) as exc:
             code = exc.code if isinstance(exc, ModelError) else 'request_timeout'
             message = exc.message if isinstance(exc, ModelError) else '本次处理超时，请手动重试'
-            self.store.execute('UPDATE jobs SET error=? WHERE id=?', (message, ident))
+            if settings.industry_policy == 'automotive':
+                metadata['failure'] = {'code': code}
+                for field in ('transport_type', 'http_status', 'finish_reason'):
+                    if (value := getattr(exc, field, None)) is not None:
+                        metadata['failure'][field] = value
+                now = time.perf_counter()
+                metadata['queue_ms'] = round(((admitted if admitted is not None else now) - started) * 1000, 2)
+                if admitted is not None:
+                    metadata['processing_ms'] = round((now - admitted) * 1000, 2)
+                self.store.execute('UPDATE jobs SET error=?,metadata=? WHERE id=?',
+                                   (message, json.dumps(metadata, ensure_ascii=False), ident))
+            else:
+                self.store.execute('UPDATE jobs SET error=? WHERE id=?', (message, ident))
             self.phase(ident, 'failed')
             self.store.event(ident, 'error', {'code': code, 'message': message})
         except Exception:

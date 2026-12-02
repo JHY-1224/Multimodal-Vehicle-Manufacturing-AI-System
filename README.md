@@ -2,13 +2,19 @@
 
 「工途智答」是本项目的前端简称。本项目是涂镀智溯多模态工艺助手的独立整车制造版。沿用原聊天页面、对话历史、图片上传、模型选择、回答引用和图文知识库管理。工艺问答覆盖冲压、焊装、涂装、电池包集成、电驱、总装及下线检查。涂装外观检验作为首个问答示例。
 
-## 开发数据与本地模型
+## 当前封板版本
+
+`nev-sealed-20261202` 配对官方 Qwen3.5-9B、文字 LoRA 和 13 张工程知识卡，以及官方 Qwen3-VL-8B-Instruct 和图文 LoRA。冻结开发评测为 **文字 139/140**、**图文 165/168**。启动、停机、逐题证据、失败边界、训练复盘和归档位置见 [双模型封板与工程复盘](docs/NEV_SEALED_ACCEPTANCE_20261202.md)。
+
+[整车开发手册](docs/NEV_PROJECT_MANUAL.md) · [源码与接口索引](docs/NEV_SOURCE_INDEX.md) · [Mac、GitHub、AutoDL 和 Gitee 的分工](docs/SOURCE_AND_RELEASE_WORKFLOW.md) · [公开云端版使用手册](docs/NEV_GITEE_CLOUD_GUIDE.md)
+
+## 开发数据与历史大模型配置
 
 整车知识库的 40 个条目提供公开来源索引。生产使用者在自己的实例中导入获授权的资料。卡片正文、PDF、业务数据库和运行凭据保存在私有环境。[40 条来源链接](data/automotive/source-links.json) · [入库工具](scripts/automotive_curation/import_knowledge.py)
 
 视觉训练开发集包含 76 张 CoatingDet 风电塔筒涂层实拍裁剪和 16 张原创工位单据图。图像级标签、裁剪坐标、中文观察与署名随样本提供。整车现场复检准确率仍待独立实拍验收。[92 条图文样本](data/automotive/curation-20261128-v3/gpu-inputs/vision) · [数据许可](DATA_LICENSE.md)
 
-整车大模型配置选用 Qwen3.8-27B 和 Qwen3-VL-32B-Instruct。下载器按文件锁定官方版本并校验 SHA-256。GPU 加载时使用 bitsandbytes NF4，保留磁盘上的官方权重。两套模型可在单卡上分时验证。[27B 官方模型](https://modelscope.cn/models/Qwen/Qwen3.8-27B) · [32B 官方模型](https://huggingface.co/Qwen/Qwen3-VL-32B-Instruct)
+历史大模型实验使用 Qwen3.8-27B 和 Qwen3-VL-32B-Instruct。下载器按文件锁定官方版本并校验 SHA-256。GPU 加载时使用 bitsandbytes NF4，保留磁盘上的官方权重。两套模型可在单卡上分时验证。[历史模型实验](docs/NEV_27B_32B_FINETUNING_LOG.md)
 
 ```bash
 python day1/0-download-model/1-download.py --model Qwen3.8-27B Qwen3-VL-32B-Instruct --model-root /srv/nev/models/base
@@ -32,7 +38,7 @@ done
 - **助手能力按阶段扩充。** 逐步加入检测结果解读与决策提示、带引用的知识问答、检验与工艺追溯、历史记忆管理、图片和记录筛选，以及工艺与质量改进建议。
 - **继续扩展输入和业务接口。** 音频、ERP 等后续按实际需求逐步接入，也可结合微调阶段安排相关能力和评测。
 
-## 本机启动
+## 历史 Mac 云端接线入口
 
 在已准备好的 Mac 上双击 [启动工艺助手.command](assistant_app/启动工艺助手.command)，或在项目根目录运行：
 
@@ -44,7 +50,7 @@ done
 
 本机也可使用自己的局域网 IPv4 和 5302 访问。在 `.runtime/local-browser-ip.txt` 写入本机当前私有 IPv4 后重启助手。启动日志会显示对应的网址。这一入口只接受运行助手的这台 Mac 发出的连接。网络变更后更新文件并重启，清空文件可恢复默认回环监听。
 
-本机沿用现有百炼连接，文字 `qwen4-max`，模型菜单可切换 `kimi-k3.1-pro`，图片识读 `qwen3-vl-plus`。发送的文字和图片由所选百炼模型处理。[整车制造图文知识库](http://127.0.0.1:5302/knowledge) 已有 40 份整车工艺资料。问答时勾选「使用长期知识库」，回答中的引用可跳转到来源、原件和纠错入口。当前以 `qwen3-vl-embedding` 建立语义索引，并保留全文和外观检索。
+该入口复用原有百炼配置，和封板 SSH 转发共用本机端口 5302，启用时任选一个入口。原整车制造图文知识库保存在 Mac 本机运行目录，已有 40 份整车工艺资料，保留全文和外观检索。封板版本的判分云模型使用 `kimi-k3.1-pro`，封板网页的问答使用两套已训练权重。
 
 ## 新环境准备
 

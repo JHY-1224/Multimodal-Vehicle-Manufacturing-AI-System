@@ -2,6 +2,8 @@
 from datetime import datetime, timedelta
 import re
 
+from assistant_app.backend.pixel_geometry import reflect_pixel
+
 
 def read_point_excerpt(work_order, excerpt):
     """Read one exported pixel point copied verbatim from the work order."""
@@ -59,8 +61,8 @@ def compute_fields(kind, fields):
         if axis not in ("x", "y"):
             raise ValueError("Specify the coordinate that changes on reflection")
         if axis == "x":
-            x = 2 * origin + width - 1 - x
+            x = reflect_pixel(width, origin, x)
         else:
-            y = 2 * origin + height - 1 - y
+            y = reflect_pixel(height, origin, y)
         return {"source_x": x, "source_y": y}
     raise ValueError(f"Unknown work order type: {kind}")

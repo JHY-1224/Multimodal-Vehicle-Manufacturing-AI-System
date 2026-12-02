@@ -20,6 +20,8 @@ class ModelClients:
                                       follow_redirects=False, trust_env=False,
                                       transport=httpx.AsyncHTTPTransport(retries=2 if cloud else 0,limits=limits,trust_env=False,
                                           proxy=settings.model_cloud_proxy if cloud and settings.model_cloud_proxy else None))
+        self._kimi_ready = {}
+        self._kimi_ready_lock = asyncio.Lock()
 
     def config(self, kind):
         s = self.settings
@@ -170,12 +172,34 @@ class ModelClients:
         headers = {'Authorization': 'Bearer ' + key.get_secret_value()} if key.get_secret_value() else {}
         try:
             cloud=self.settings.text_mode=='approved_cloud' if kind=='text' else self.settings.vision_mode=='approved_cloud'
+            if cloud and model == 'kimi-k3.1-pro':
+                return await self.kimi_available(url, model, headers)
             response = await self.http.get(url.rstrip('/') + '/models', headers=headers,
                                            timeout=httpx.Timeout(30 if cloud else 10, connect=30 if cloud else 5))
             return response.status_code == 200 and any(x.get('id') == model
                 for x in response.json().get('data', []))
         except (httpx.HTTPError, ValueError, TypeError, AttributeError):
             return False
+
+    async def kimi_available(self, url, model, headers):
+        # Some DashScope workspaces can generate with Kimi while /models is unavailable.
+        # Verify the actual route with a bounded synthetic request, shared by both roles.
+        async with self._kimi_ready_lock:
+            key = (url, model, headers.get('Authorization'))
+            expires, available = self._kimi_ready.get(key, (0, False))
+            if time.monotonic() < expires:
+                return available
+            payload = {'model': model, 'temperature': 0, 'max_tokens': 8, 'enable_thinking': False,
+                       'messages': [{'role': 'user', 'content': '只回复 OK'}]}
+            try:
+                async with asyncio.timeout(25):
+                    response = await self.response_result(url, payload, headers, False, model)
+                available = (response.get('model') == model
+                             and response['choices'][0]['finish_reason'] == 'stop')
+            except (ModelError, httpx.HTTPError, TimeoutError, TypeError, KeyError, ValueError, IndexError):
+                available = False
+            self._kimi_ready[key] = (time.monotonic() + (900 if available else 30), available)
+            return available
 
 
 def text_artifact_state(settings):

@@ -1,5 +1,7 @@
 # 多模态整车制造工艺AI智能系统工作说明
 
+**2026-12-02 整车封板与发布入口。** 当前整车流程以[整车开发总手册](docs/NEV_PROJECT_MANUAL.md)、[四端工作流程](docs/SOURCE_AND_RELEASE_WORKFLOW.md)和[封板与工程复盘](docs/NEV_SEALED_ACCEPTANCE_20261202.md)为准。Mac 保存完整开发证据，GitHub 同步可公开源码、数据和详细 Markdown，AutoDL 运行私有 GPU 封板版本，Gitee 发布以 `kimi-k3.1-pro` 接线的整车公开使用版。官方基座、微调权重与凭据保留在私有位置。以下保留参考项目的历史上下文。
+
 当前项目的可运行入口为 `assistant_app/scripts/run_assistant.py`。本机问答端口是 5302，运行目录是 `.runtime/assistant/`。整车版复用涂镀智溯的聊天、读图和知识库页面，使用各自独立的会话和知识库。当前沿用已授权的百炼对话及知识库连接，整车精选库已有 40 份资料和语义索引。微调另排。启动方式见根目录 `README.md`。
 
 项目全称为「多模态整车制造工艺AI智能系统」，前端简称「工途智答」。产线工业视觉接入、检测决策提示、追溯及记忆管理，以及后续的音频和 ERP 扩展，见 [后续产品方向](README.md#后续产品方向)。
